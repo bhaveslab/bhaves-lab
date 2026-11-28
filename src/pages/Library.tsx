@@ -101,7 +101,7 @@ export function Library() {
               </div>
             </article>
             <article className="library-book">
-              <div className="library-book-art" aria-hidden="true"><span>BHAVÉ’S LAB / EXPERIENCES</span><span className="library-art-mark">◇</span><strong>I Am a Natural Resource</strong><small>THE SCIENCE OF FORMATION</small></div>
+              <CollectionArt kind="workshop" />
               <div className="library-book-copy"><p className="library-volume">IN-PERSON MASTER WORKSHOP · 3 HOURS</p><h2>I Am a Natural Resource</h2><p>Explore the science of formation through the Living Seed, gemstone formation, guided meditation, inquiry, sharing and personal alignment. Facilitated by Bhavé.</p><p className="library-availability">Price TBA · Dates to be announced.</p><a className="lab-button" href="mailto:info@bhaveslab.com?subject=Natural%20Resource%20Workshop%20Inquiry">Inquire about the workshop</a><p><a className="library-back" href="mailto:info@bhaveslab.com?subject=Speaking%20Engagement%20Inquiry">Speaking engagement inquiries</a></p></div>
             </article>
           </div>
@@ -114,8 +114,8 @@ export function Library() {
   );
 }
 
-function CollectionArt({kind}: {kind: "journal" | "tee"}) {
+function CollectionArt({kind}: {kind: "journal" | "tee" | "workshop"}) {
  const [missing,setMissing]=useState(false);
- const title=kind==="journal" ? "A JOURNAL OF FORMATION" : "WEARABLE EXPRESSION";
- return missing ? <div className="library-book-art" aria-label={title}><span>BHAVÉ’S LAB</span><span className="library-art-mark" aria-hidden="true">◇</span><strong>I Am a Natural Resource</strong><small>{title}</small></div> : <img className="library-book-art library-book-cover" src={`/collection/natural-resource-${kind}.webp`} alt={title} width="480" height="720" onError={()=>setMissing(true)} />;
+ const title=kind==="journal" ? "A JOURNAL OF FORMATION" : kind==="tee" ? "WEARABLE EXPRESSION" : "THE SCIENCE OF FORMATION";
+ return missing ? <div className="library-book-art" aria-label={title}><span>BHAVÉ’S LAB</span><span className="library-art-mark" aria-hidden="true">◇</span><strong>I Am a Natural Resource</strong><small>{title}</small></div> : <img className="library-book-art library-book-cover" src={`/collection/natural-resource-${kind}.webp`} alt={kind === "workshop" ? "Meditating stone figure and luminous crystalline seed in a teal cave" : title} width="480" height="720" onError={()=>setMissing(true)} />;
 }
