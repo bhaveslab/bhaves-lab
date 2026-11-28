@@ -13,7 +13,7 @@ export function EbookDelivery() {
   const [journal, setJournal] = useState(false);
 
   useEffect(() => {
-    document.title = "Your Book — Unlimited Possibilities | Bhavé’s Lab";
+    document.title = "Your Digital Edition | Bhavé’s Lab";
     const emailToken = new URLSearchParams(window.location.hash.slice(1)).get("access");
     const sessionId = new URLSearchParams(window.location.search).get("session_id");
 
@@ -113,8 +113,8 @@ export function EbookDelivery() {
       </header>
       <main id="delivery-main" className="ebook-delivery-main">
         <p className="lab-kicker">DIGITAL EDITION / PRIVATE ACCESS</p>
-        <h1>{journal ? "I Am a Natural Resource" : "Your digital edition"}</h1>
-        <p className="library-lede">{journal ? "A Journal of Formation" : "Bhavé’s Lab"}</p>
+        <h1>{journal ? "I Am a Natural Resource" : "Unlimited Possibilities"}</h1>
+        <p className="library-lede">{journal ? "A Journal of Formation" : "The Pattern of Choice"}</p>
         {status === "checking" ? (
           <section className="ebook-delivery-panel" role="status">
             <h2>Confirming your purchase…</h2>
