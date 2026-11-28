@@ -77,7 +77,7 @@ export function Library() {
               </div>
             </article>
             <article className="library-book">
-              <img className="library-book-art library-book-cover" src="/collection/natural-resource-journal.webp" alt="I Am a Natural Resource journal cover" width="480" height="720" />
+              <CollectionArt kind="journal" />
               <div className="library-book-copy">
                 <p className="library-volume">DIGITAL JOURNAL · 40 PAGES</p>
                 <h2>I Am a Natural Resource</h2>
@@ -90,7 +90,7 @@ export function Library() {
               </div>
             </article>
             <article className="library-book">
-              <img className="library-book-art library-book-cover" src="/collection/natural-resource-tee.webp" alt="Black and teal I Am a Natural Resource tee design" width="480" height="720" />
+              <CollectionArt kind="tee" />
               <div className="library-book-copy">
                 <p className="library-volume">WEARABLE EXPRESSION</p>
                 <h2>I Am a Natural Resource Tee</h2>
@@ -112,4 +112,10 @@ export function Library() {
       </main>
     </div>
   );
+}
+
+function CollectionArt({kind}: {kind: "journal" | "tee"}) {
+ const [missing,setMissing]=useState(false);
+ const title=kind==="journal" ? "A JOURNAL OF FORMATION" : "WEARABLE EXPRESSION";
+ return missing ? <div className="library-book-art" aria-label={title}><span>BHAVÉ’S LAB</span><span className="library-art-mark" aria-hidden="true">◇</span><strong>I Am a Natural Resource</strong><small>{title}</small></div> : <img className="library-book-art library-book-cover" src={`/collection/natural-resource-${kind}.webp`} alt={title} width="480" height="720" onError={()=>setMissing(true)} />;
 }
