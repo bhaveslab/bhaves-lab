@@ -1,0 +1,29 @@
+/* Scoped to the optional post-submission card; no questionnaire or reviewer styles change. */
+.discovery-book-promo {
+  margin-top: 2rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  border: 1px solid rgba(125, 221, 216, .34);
+  border-radius: 16px;
+  background: rgba(10, 28, 34, .8);
+  color: #f0fafa;
+}
+.discovery-book-promo > img { display: block; width: 118px; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 6px; flex: none; }
+.discovery-book-promo__body { min-width: 0; }
+.discovery-book-promo__eyebrow { margin: 0 0 .5rem; font: 700 .72rem/1.4 sans-serif; letter-spacing: .12em; color: #9ee7e1; }
+.discovery-book-promo__title { margin: 0; font-size: clamp(1.2rem, 3vw, 1.6rem); line-height: 1.2; }
+.discovery-book-promo__subtitle { margin: .2rem 0 .7rem; color: #b9d6d7; font-size: .9rem; }
+.discovery-book-promo__description { margin: 0 0 .7rem; line-height: 1.5; }
+.discovery-book-promo__price { margin: .7rem 0; font-weight: 700; }
+.discovery-book-promo__link { display: inline-block; padding: .7rem 1rem; border-radius: 8px; background: #98e1db; color: #092b2e; font-weight: 700; text-decoration: none; }
+.discovery-book-promo__link:hover { background: #b5f0e9; }
+.discovery-book-promo__link:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+.discovery-book-promo__disclaimer { margin: .7rem 0 0; font-size: .8rem; color: #b9d6d7; }
+@media (max-width: 420px) {
+  .discovery-book-promo { gap: .8rem; }
+  .discovery-book-promo > img { width: 76px; }
+  .discovery-book-promo__description { font-size: .91rem; }
+  .discovery-book-promo__link { font-size: .88rem; }
+}

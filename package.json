@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "prebuild": "node --test tests/discovery-routes.test.mjs"
   },
   "dependencies": {
     "@vercel/blob": "2.8.2",
