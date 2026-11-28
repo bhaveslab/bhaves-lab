@@ -44,3 +44,10 @@
 /* Final jacket artwork: preserve the full cover without cropping or inset padding. */
 .library-book-art.library-book-cover{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;padding:0}
 @media(max-width:700px){.library-single .library-book-cover{max-width:340px}}
+
+/* Natural Resource collection */
+.library-single .library-grid{gap:72px}
+.library-single .library-book + .library-book{border-top:1px solid #274146;padding-top:64px}
+.library-single .library-book-copy button.lab-button{cursor:pointer}
+.library-single .library-book-copy button:disabled{cursor:wait;opacity:.65}
+@media(max-width:700px){.library-single .library-grid{gap:40px}.library-single .library-book + .library-book{padding-top:40px}}
