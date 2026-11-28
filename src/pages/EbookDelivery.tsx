@@ -10,6 +10,7 @@ export function EbookDelivery() {
   const [token, setToken] = useState<string | null>(null);
   const [status, setStatus] = useState<Status>("email");
   const [error, setError] = useState("");
+  const [journal, setJournal] = useState(false);
 
   useEffect(() => {
     document.title = "Your Book — Unlimited Possibilities | Bhavé’s Lab";
@@ -21,6 +22,7 @@ export function EbookDelivery() {
       window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
     }
     if (emailToken && /^[A-Za-z0-9_.-]{30,1200}$/.test(emailToken)) {
+      try { const part = emailToken.split(".")[0].replace(/-/g, "+").replace(/_/g, "/"); setJournal(JSON.parse(atob(part)).sku === "natural-resource-journal-en-v1"); } catch { /* server verifies entitlement */ }
       setToken(emailToken);
       setStatus("ready");
       return;
@@ -43,6 +45,7 @@ export function EbookDelivery() {
         const receipt = response.ok ? await response.json() : null;
         if (controller.signal.aborted) return;
         if (receipt?.state === "ready" && typeof receipt.token === "string") {
+          setJournal(receipt.edition === "journal");
           setToken(receipt.token);
           setStatus("ready");
           return;
@@ -64,12 +67,12 @@ export function EbookDelivery() {
     };
   }, []);
 
-  async function downloadBook() {
+  async function downloadBook(original = false) {
     if (!token || status === "downloading") return;
     setStatus("downloading");
     setError("");
     try {
-      const response = await fetch("/api/ebooks/download", {
+      const response = await fetch("/api/ebooks/download" + (original ? "?format=original" : ""), {
         method: "POST",
         headers: { Authorization: `Bearer ${token}` },
         credentials: "same-origin",
@@ -88,7 +91,8 @@ export function EbookDelivery() {
       const url = URL.createObjectURL(pdf);
       const anchor = document.createElement("a");
       anchor.href = url;
-      anchor.download = "Unlimited_Possibilities_The_Pattern_of_Choice.pdf";
+      const filename = response.headers.get("content-disposition")?.match(/filename="([^"]+)"/)?.[1];
+      anchor.download = filename || "Bhaves_Lab_Digital_Edition.pdf";
       document.body.appendChild(anchor);
       anchor.click();
       anchor.remove();
@@ -109,8 +113,8 @@ export function EbookDelivery() {
       </header>
       <main id="delivery-main" className="ebook-delivery-main">
         <p className="lab-kicker">DIGITAL EDITION / PRIVATE ACCESS</p>
-        <h1>Unlimited <em>Possibilities.</em></h1>
-        <p className="library-lede">The Pattern of Choice</p>
+        <h1>{journal ? "I Am a Natural Resource" : "Your digital edition"}</h1>
+        <p className="library-lede">{journal ? "A Journal of Formation" : "Bhavé’s Lab"}</p>
         {status === "checking" ? (
           <section className="ebook-delivery-panel" role="status">
             <h2>Confirming your purchase…</h2>
@@ -126,9 +130,10 @@ export function EbookDelivery() {
           <section className="ebook-delivery-panel" aria-label="Download your book">
             <h2>Your edition is ready.</h2>
             <p>Your private link can be used for seven days from purchase.</p>
-            <button type="button" className="ebook-download-action" onClick={downloadBook} disabled={status === "downloading"}>
-              {status === "downloading" ? "Preparing your PDF…" : "Download the PDF"}
+            <button type="button" className="ebook-download-action" onClick={() => downloadBook(false)} disabled={status === "downloading"}>
+              {status === "downloading" ? "Preparing your PDF…" : (journal ? "Download fillable journal" : "Download the PDF")}
             </button>
+            {journal && <button type="button" className="ebook-download-action" onClick={() => downloadBook(true)} disabled={status === "downloading"}>Download original journal</button>}
             {error && <p role="alert" className="ebook-delivery-error">{error} If needed, contact <a href="mailto:info@bhaveslab.com?subject=Book%20Download%20Help">info@bhaveslab.com</a>.</p>}
           </section>
         )}
