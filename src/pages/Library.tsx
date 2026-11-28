@@ -26,27 +26,28 @@ export function Library() {
     return () => controller.abort();
   }, []);
 
-  async function buyJournal() {
+  async function buyDigital(product: "book" | "journal") {
     setBusy(true); setError("");
     try {
-      request.current ??= crypto.randomUUID();
-      const response = await fetch("/api/ebooks/journal", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({requestId: request.current})});
+      request.current = crypto.randomUUID();
+      const response = await fetch(product === "book" ? "/api/ebooks/checkout" : "/api/ebooks/journal", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({requestId: request.current})});
       const data = await response.json();
       if (!response.ok || typeof data.url !== "string" || new URL(data.url).origin !== "https://checkout.stripe.com") throw new Error();
       window.location.assign(data.url);
-    } catch { setError("Journal checkout is temporarily unavailable."); setBusy(false); }
+    } catch { setError("Checkout is temporarily unavailable."); setBusy(false); }
   }
 
   return (
     <div className="observatory library-world">
-      <a className="lab-skip" href="#library-main">Skip to the book</a>
+      <a className="lab-skip" href="#library-main">Skip to the collection</a>
       <header className="library-header">
         <Link to="/" className="lab-brand">BHAVÉ’S LAB</Link>
         <Link to="/sessions">Possibility Sessions</Link>
       </header>
       <main id="library-main" className="library-main library-single">
-        <h1>The <em>Collection</em></h1>
+        <h1>I Am a <em>Natural Resource</em></h1>
         <p className="library-lede">Observe what is here. Explore what is possible. Resources for the life already in motion.</p>
+        <p role="status">{error}</p>
         <section className="library-shelf" aria-label="Bhavé’s Lab collection">
           <div className="library-grid">
             <article className="library-book">
@@ -68,7 +69,7 @@ export function Library() {
                 <p className="library-price">$10.00 <span>USD · one-time purchase</span></p>
                 {checkoutAvailable ? (
                   <>
-                    <a className="lab-button" href="/api/ebooks/checkout">Buy the PDF</a>
+                    <button className="lab-button" onClick={() => buyDigital("book")} disabled={busy}>Buy the PDF</button>
                     <p className="library-availability">Download here after checkout. We’ll also email you a private link.</p>
                   </>
                 ) : (
@@ -85,8 +86,8 @@ export function Library() {
                 <p>A 30-day guided practice of meditation, inquiry and personal observation. Explore the seed already within you and the conditions you are creating.</p>
                 <p>Includes the original black-and-teal PDF and fillable edition. Digital product, not a physical journal.</p>
                 <p className="library-price">$15.00 <span>USD · one-time purchase</span></p>
-                {journalAvailable ? <button className="lab-button" onClick={buyJournal} disabled={busy}>{busy ? "Opening checkout…" : "Begin your journal"}</button> : <p className="library-availability">Online ordering is being prepared.</p>}
-                <p role="status">{error}</p>
+                {journalAvailable ? <button className="lab-button" onClick={() => buyDigital("journal")} disabled={busy}>{busy ? "Opening checkout…" : "Begin your journal"}</button> : <p className="library-availability">Online ordering is being prepared.</p>}
+                
               </div>
             </article>
             <article className="library-book">
