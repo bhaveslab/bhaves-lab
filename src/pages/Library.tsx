@@ -8,6 +8,9 @@ export function Library() {
   const [checkoutAvailable, setCheckoutAvailable] = useState(false);
 
   const [journalAvailable, setJournalAvailable] = useState(false);
+  const [teeAvailable, setTeeAvailable] = useState(false);
+  const [size, setSize] = useState("");
+  const [acceptPreorder, setAcceptPreorder] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const request = useRef<string | null>(null);
@@ -23,14 +26,15 @@ export function Library() {
     fetch("/api/ebooks/journal", {signal: controller.signal})
       .then(response => response.ok ? response.json() : null)
       .then(catalog => setJournalAvailable(catalog?.checkoutAvailable === true)).catch(() => {});
+    fetch("/api/shop/tee",{signal:controller.signal}).then(r=>r.ok?r.json():null).then(data=>setTeeAvailable(data?.checkoutAvailable===true)).catch(()=>{});
     return () => controller.abort();
   }, []);
 
-  async function buyDigital(product: "book" | "journal") {
+  async function buyDigital(product: "book" | "journal" | "tee") {
     setBusy(true); setError("");
     try {
       request.current = crypto.randomUUID();
-      const response = await fetch(product === "book" ? "/api/ebooks/checkout" : "/api/ebooks/journal", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({requestId: request.current})});
+      const response = await fetch(product === "book" ? "/api/ebooks/checkout" : product === "journal" ? "/api/ebooks/journal" : "/api/shop/tee", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({requestId: request.current,...(product==="tee"?{size,acceptPreorder}:{})})});
       const data = await response.json();
       if (!response.ok || typeof data.url !== "string" || new URL(data.url).origin !== "https://checkout.stripe.com") throw new Error();
       window.location.assign(data.url);
@@ -48,6 +52,7 @@ export function Library() {
         <h1>I Am a <em>Natural Resource</em></h1>
         <p className="library-lede">Observe what is here. Explore what is possible. Resources for the life already in motion.</p>
         <p role="status">{error}</p>
+        {new URLSearchParams(window.location.search).get("tee")==="return" && <p role="status">Thank you for visiting checkout. Check your email for payment confirmation and order details.</p>}
         <section className="library-shelf" aria-label="Bhavé’s Lab collection">
           <div className="library-grid">
             <article className="library-book">
@@ -97,8 +102,18 @@ export function Library() {
                 <h2>I Am a Natural Resource Tee</h2>
                 <p>Observe. Nourish. Form. Express. The crystalline seed and meditating figure bring the Science of Formation into everyday life.</p>
                 <p className="library-price">$25.00 <span>USD · physical apparel</span></p>
-                <a className="lab-button" href="mailto:info@bhaveslab.com?subject=Natural%20Resource%20Tee%20Inquiry">Inquire about the tee</a>
-                <p className="library-availability">Shipping and ordering details to follow.</p>
+                <p>US shipping included. Orders ship from available stock; otherwise your order is a paid preorder. We will confirm availability and dispatch timing by email. You may cancel for a refund before shipment by contacting info@bhaveslab.com.</p>
+                {teeAvailable ? <div className="tee-order-options">
+                  <label htmlFor="tee-size">Select size</label>
+                  <select id="tee-size" value={size} onChange={e=>setSize(e.target.value)} disabled={busy}>
+                    <option value="">Choose a size</option>
+                    {["S","M","L","XL","2XL","3XL"].map(s=><option key={s} value={s}>{s}</option>)}
+                  </select>
+                  <label className="tee-order-consent"><input type="checkbox" checked={acceptPreorder} onChange={e=>setAcceptPreorder(e.target.checked)} disabled={busy}/> I understand my order may be a paid preorder.</label>
+                  <button className="lab-button" disabled={busy || !size || !acceptPreorder} onClick={()=>buyDigital("tee")}>Order the tee — $25</button>
+                  <p role="status">{error}</p>
+                </div> : <p className="library-availability">Online checkout temporarily unavailable.</p>}
+                <p><a className="library-back" href="mailto:info@bhaveslab.com?subject=Natural%20Resource%20Tee%20Inquiry">Questions or international shipping inquiries</a></p>
               </div>
             </article>
             <article className="library-book">
