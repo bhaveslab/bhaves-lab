@@ -52,7 +52,7 @@ export function Home() {
             Possibility
           </a>
           <Link to="/library" onClick={() => setMenu(false)}>
-            Book
+            I Am a Natural Resource
           </Link>
           <Link to="/sessions" onClick={() => setMenu(false)}>
             Sessions
