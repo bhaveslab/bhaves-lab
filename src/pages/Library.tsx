@@ -2,13 +2,17 @@ import { Link } from "../router";
 import "../styles/observatory.css";
 import "../styles/library.css";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function Library() {
   const [checkoutAvailable, setCheckoutAvailable] = useState(false);
 
+  const [journalAvailable, setJournalAvailable] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const request = useRef<string | null>(null);
   useEffect(() => {
-    document.title = "Unlimited Possibilities | Bhavé’s Lab";
+    document.title = "The Collection | Bhavé’s Lab";
     const controller = new AbortController();
     fetch("/api/ebooks/catalog", { signal: controller.signal })
       .then((response) => response.ok ? response.json() : null)
@@ -16,8 +20,22 @@ export function Library() {
         setCheckoutAvailable(catalog?.checkoutAvailable === true);
       })
       .catch(() => {});
+    fetch("/api/ebooks/journal", {signal: controller.signal})
+      .then(response => response.ok ? response.json() : null)
+      .then(catalog => setJournalAvailable(catalog?.checkoutAvailable === true)).catch(() => {});
     return () => controller.abort();
   }, []);
+
+  async function buyJournal() {
+    setBusy(true); setError("");
+    try {
+      request.current ??= crypto.randomUUID();
+      const response = await fetch("/api/ebooks/journal", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({requestId: request.current})});
+      const data = await response.json();
+      if (!response.ok || typeof data.url !== "string" || new URL(data.url).origin !== "https://checkout.stripe.com") throw new Error();
+      window.location.assign(data.url);
+    } catch { setError("Journal checkout is temporarily unavailable."); setBusy(false); }
+  }
 
   return (
     <div className="observatory library-world">
@@ -27,9 +45,9 @@ export function Library() {
         <Link to="/sessions">Possibility Sessions</Link>
       </header>
       <main id="library-main" className="library-main library-single">
-        <h1>Unlimited <em>Possibilities</em></h1>
-        <p className="library-lede">The Pattern of Choice</p>
-        <section className="library-shelf" aria-label="About the book">
+        <h1>The <em>Collection</em></h1>
+        <p className="library-lede">Observe what is here. Explore what is possible. Resources for the life already in motion.</p>
+        <section className="library-shelf" aria-label="Bhavé’s Lab collection">
           <div className="library-grid">
             <article className="library-book">
               <img
@@ -41,7 +59,8 @@ export function Library() {
               />
               <div className="library-book-copy">
                 <p className="library-volume">DIGITAL PDF · 17 PAGES</p>
-                <h2>Let’s look closer.</h2>
+                <h2>Unlimited Possibilities</h2>
+                <p className="library-subtitle">The Pattern of Choice</p>
                 <p>When you look back at the choices you’ve made, what keeps repeating?</p>
                 <p>A self-directed guide to studying yourself, recognizing your natural rhythm,
                   and bringing what you know about yourself into everyday decisions.
@@ -57,8 +76,31 @@ export function Library() {
                 )}
               </div>
             </article>
+            <article className="library-book">
+              <img className="library-book-art library-book-cover" src="/collection/natural-resource-journal.webp" alt="I Am a Natural Resource journal cover" width="480" height="720" />
+              <div className="library-book-copy">
+                <p className="library-volume">DIGITAL JOURNAL · 40 PAGES</p>
+                <h2>I Am a Natural Resource</h2>
+                <p className="library-subtitle">A Journal of Formation — Living Laboratory Edition</p>
+                <p>A 30-day guided practice of meditation, inquiry and personal observation. Explore the seed already within you and the conditions you are creating.</p>
+                <p>Includes the original black-and-teal PDF and fillable edition. Digital product, not a physical journal.</p>
+                <p className="library-price">$15.00 <span>USD · one-time purchase</span></p>
+                {journalAvailable ? <button className="lab-button" onClick={buyJournal} disabled={busy}>{busy ? "Opening checkout…" : "Begin your journal"}</button> : <p className="library-availability">Online ordering is being prepared.</p>}
+                <p role="status">{error}</p>
+              </div>
+            </article>
+            <article className="library-book">
+              <img className="library-book-art library-book-cover" src="/collection/natural-resource-tee.webp" alt="Black and teal I Am a Natural Resource tee design" width="480" height="720" />
+              <div className="library-book-copy">
+                <p className="library-volume">WEARABLE EXPRESSION</p>
+                <h2>I Am a Natural Resource Tee</h2>
+                <p>Observe. Nourish. Form. Express. The crystalline seed and meditating figure bring the Science of Formation into everyday life.</p>
+                <p className="library-availability">Coming soon.</p>
+              </div>
+            </article>
           </div>
         </section>
+        <p><a className="library-back" href="/first-observation">The First Observation — free guide</a></p>
         <p className="library-closing"><em>Life is already in motion.</em></p>
         <Link to="/" className="library-back">Return to the Observatory ↑</Link>
       </main>
