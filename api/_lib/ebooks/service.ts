@@ -300,6 +300,21 @@ export async function processEbookEvent(
   )
     return { received: true, ignored: true };
   const session = event.data.object as Stripe.Checkout.Session;
+  if (session.metadata?.application === "bhaves-lab" && session.metadata?.purchase_kind === "natural_resource_tee") {
+    if(session.payment_status !== "paid") return {received:true,pending:true};
+    const order=await dependencies.stripe.checkout.sessions.retrieve(session.id);
+    const size=order.metadata?.tee_size;
+    if(order.livemode!==assertMode(env)||order.mode!=="payment"||order.status!=="complete"||order.payment_status!=="paid"||order.currency!=="usd"||order.amount_subtotal!==2500||!size||!["S","M","L","XL","2XL","3XL"].includes(size)||order.metadata?.application!=="bhaves-lab"||order.metadata?.purchase_kind!=="natural_resource_tee") throw new EbookError(403,"Tee order verification failed.");
+    if(order.metadata?.tee_notification_status==="sent")return {received:true,duplicate:true};
+    const email=order.customer_details?.email||order.customer_email;
+    const shipping=order.shipping_details;
+    if(!email||!shipping?.address||shipping.address.country!=="US")throw new EbookError(503,"Order details pending.");
+    const address=[shipping.name,shipping.address.line1,shipping.address.line2,shipping.address.city,shipping.address.state,shipping.address.postal_code,shipping.address.country].filter(Boolean).join("\n");
+    await dependencies.sendReceipt({to:"info@bhaveslab.com",subject:"Paid Natural Resource Tee order — "+size,text:"Paid order / possible preorder\nStripe session: "+order.id+"\nSize: "+size+"\nCustomer: "+email+"\nShip to:\n"+address+"\nConfirm stock and dispatch timing with customer.",idempotencyKey:"tee-owner-"+order.id});
+    await dependencies.sendReceipt({to:email,subject:"Your Natural Resource Tee order",text:"Thank you for your order.\nSize: "+size+"\nUS shipping included. Available stock ships first; otherwise your order is a paid preorder. We will confirm dispatch timing by email. For cancellation and refund before shipment, contact info@bhaveslab.com.\nOrder reference: "+order.id,idempotencyKey:"tee-customer-"+order.id});
+    await dependencies.stripe.checkout.sessions.update(order.id,{metadata:{tee_notification_status:"sent"}},{idempotencyKey:"tee-notified-"+order.id});
+    return {received:true};
+  }
   if (session.metadata?.purchase_kind !== "ebook")
     return { received: true, ignored: true };
   if (session.payment_status !== "paid")
