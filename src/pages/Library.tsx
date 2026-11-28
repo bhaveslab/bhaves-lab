@@ -95,8 +95,14 @@ export function Library() {
                 <p className="library-volume">WEARABLE EXPRESSION</p>
                 <h2>I Am a Natural Resource Tee</h2>
                 <p>Observe. Nourish. Form. Express. The crystalline seed and meditating figure bring the Science of Formation into everyday life.</p>
-                <p className="library-availability">Coming soon.</p>
+                <p className="library-price">$25.00 <span>USD · physical apparel</span></p>
+                <a className="lab-button" href="mailto:info@bhaveslab.com?subject=Natural%20Resource%20Tee%20Inquiry">Inquire about the tee</a>
+                <p className="library-availability">Shipping and ordering details to follow.</p>
               </div>
+            </article>
+            <article className="library-book">
+              <div className="library-book-art" aria-hidden="true"><span>BHAVÉ’S LAB / EXPERIENCES</span><span className="library-art-mark">◇</span><strong>I Am a Natural Resource</strong><small>THE SCIENCE OF FORMATION</small></div>
+              <div className="library-book-copy"><p className="library-volume">IN-PERSON MASTER WORKSHOP · 3 HOURS</p><h2>I Am a Natural Resource</h2><p>Explore the science of formation through the Living Seed, gemstone formation, guided meditation, inquiry, sharing and personal alignment. Facilitated by Bhavé.</p><p className="library-availability">Price TBA · Dates to be announced.</p><a className="lab-button" href="mailto:info@bhaveslab.com?subject=Natural%20Resource%20Workshop%20Inquiry">Inquire about the workshop</a><p><a className="library-back" href="mailto:info@bhaveslab.com?subject=Speaking%20Engagement%20Inquiry">Speaking engagement inquiries</a></p></div>
             </article>
           </div>
         </section>
