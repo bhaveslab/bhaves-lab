@@ -4,6 +4,21 @@ export const UNLIMITED_PAYMENT_LINK = {
 } as const;
 
 export const EBOOKS = {
+  journal: {
+    sku: "natural-resource-journal-en-v1",
+    language: "English",
+    lang: "en",
+    title: "I Am a Natural Resource",
+    subtitle: "A Journal of Formation — Living Laboratory Edition",
+    cents: 1500,
+    currency: "usd",
+    pages: 40,
+    filename: "I_Am_a_Natural_Resource_Journal_Fillable.pdf",
+    sha256: "cbb1c57a707d579e4fe8c654201384f0d810cce8a29d6e0a2062475a900bcf6d",
+    bytes: 4062386,
+    path: "ebooks/cbb1c57a707d579e4fe8c654201384f0d810cce8a29d6e0a2062475a900bcf6d.pdf",
+    priceEnv: "STRIPE_EBOOK_JOURNAL_PRICE_ID",
+  },
   unlimited: {
     sku: "unlimited-possibilities-en-v1",
     language: "English",
@@ -59,3 +74,10 @@ export function editionForSku(sku: unknown): Edition | null {
 export class EbookError extends Error {
   constructor(public status: number, message: string) { super(message); }
 }
+
+export const JOURNAL_ORIGINAL = {
+  filename: "I_Am_a_Natural_Resource_Journal_Final.pdf",
+  bytes: 4007465,
+  sha256: "22073c887f15a45ba4b2b4b62ea2484f104607d6e02d568dc0f9fa96b2e1562a",
+  path: "ebooks/22073c887f15a45ba4b2b4b62ea2484f104607d6e02d568dc0f9fa96b2e1562a.pdf",
+} as const;
