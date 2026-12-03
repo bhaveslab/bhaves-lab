@@ -13,6 +13,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, "index.html"),
         meridian: resolve(__dirname, "meridian.html"),
+        firstObservation: resolve(__dirname, "first-observation.html"),
       },
     },
   },

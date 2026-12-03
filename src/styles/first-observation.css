@@ -1,0 +1,43 @@
+.first-observation { margin: 0; min-height: 100svh; background: radial-gradient(ellipse at 83% 12%, #143d43 0%, transparent 43%), #030d10; }
+.observation-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px clamp(20px, 6vw, 80px); border-bottom: 1px solid #83c6c52a; }
+.observation-header > a:last-child { font-size: 14px; color: var(--muted); }
+.observation-main { max-width: 1200px; margin: auto; padding: clamp(32px, 6vw, 90px) clamp(20px, 5vw, 72px) 70px; }
+.observation-hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .85fr); align-items: center; gap: clamp(32px, 7vw, 95px); }
+.observation-copy .lab-kicker, .observation-main .lab-kicker { font-size: 12px; margin: 0 0 16px; }
+.observation-opening { color: var(--cyan) !important; font: italic 400 20px/1.4 Georgia, serif !important; margin: 0 0 12px; }
+.observation-main h1 { font: 400 clamp(48px, 6.7vw, 88px)/.99 Georgia, serif; letter-spacing: -.045em; margin: 0 0 15px; }
+.observation-main h1 em { display: block; }
+.observation-main h2 { font: 400 clamp(32px, 4.3vw, 54px)/1.1 Georgia, serif; letter-spacing: -.025em; margin: 12px 0 18px; }
+.observation-main p, .observation-main li { color: #d0e0dc; font-size: 17px; line-height: 1.65; }
+.observation-main .observation-subtitle { color: #bce6e0; font: 400 clamp(20px, 2.4vw, 28px)/1.25 Georgia, serif; margin: 0 0 20px; }
+.observation-download { min-height: 52px; font-size: 16px; font-weight: 600; margin-top: 14px; background: #123b42; border-color: #9de5de; }
+.observation-download span { font-size: 12px; color: #bce6e0; letter-spacing: .12em; }
+.observation-main .observation-note { color: #bbcfc9; font-size: 14px; margin: 10px 0 0; }
+.observation-note a, .observation-next a, .observation-sessions a { color: var(--cyan); text-decoration: underline; text-underline-offset: 4px; }
+.observation-art { margin: 0; max-width: 360px; justify-self: center; }
+.observation-art img { display: block; width: 100%; height: auto; border: 1px solid #80dadd60; box-shadow: 12px 22px 65px #000b, 0 0 40px #80dadd16; }
+.observation-art figcaption { color: var(--muted); font-size: 13px; text-align: center; margin-top: 18px; }
+.observation-details, .observation-next, .observation-sessions { margin-top: clamp(54px, 8vw, 100px); border-top: 1px solid #83c6c52a; padding-top: 45px; }
+.observation-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; list-style: none; padding: 0; margin: 28px 0 20px; }
+.observation-list li { padding: 22px; border: 1px solid #83c6c540; background: linear-gradient(130deg, #102a30, #07161b); }
+.observation-list strong { color: var(--ink); }
+.observation-next { display: grid; grid-template-columns: minmax(0, 1fr) minmax(140px, 210px); gap: clamp(25px, 7vw, 80px); align-items: center; }
+.observation-next img { display: block; width: 100%; height: auto; border: 1px solid #83c6c540; box-shadow: 0 18px 45px #0009; }
+.observation-sessions h2 { font-size: clamp(24px, 3vw, 34px); }
+.observation-sessions a { display: inline-block; padding: 12px 0; font-size: 16px; }
+.observation-main .observation-closing { margin: 60px 0 0; font: italic 400 28px Georgia, serif; color: var(--cyan); }
+.first-observation .lab-footer { font-size: 14px; }
+@media (max-width: 720px) {
+  .observation-header { padding: 19px 20px; }
+  .observation-header .lab-brand { font-size: 14px; letter-spacing: 2px; }
+  .observation-header > a:last-child { font-size: 13px; }
+  .observation-hero, .observation-list, .observation-next { grid-template-columns: 1fr; }
+  .observation-hero { gap: 32px; }
+  .observation-main h1 { font-size: clamp(43px, 12vw, 66px); }
+  .observation-main p { font-size: 16px; line-height: 1.55; }
+  .observation-download { display: flex; width: 100%; }
+  .observation-art { width: min(80%, 320px); }
+  .observation-next img { width: min(65%, 210px); }
+  .observation-details, .observation-next, .observation-sessions { padding-top: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { .first-observation * { transition: none !important; animation: none !important; } }

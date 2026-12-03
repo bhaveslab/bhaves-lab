@@ -22,6 +22,18 @@
       "destination": "/discovery"
     },
     {
+      "source": "/first-observation",
+      "destination": "/first-observation.html"
+    },
+    {
+      "source": "/guides/the-first-observation.pdf",
+      "destination": "/api/first-observation-download"
+    },
+    {
+      "source": "/academy",
+      "destination": "/academy/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/"
     }
@@ -153,5 +165,10 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/first-observation-download.ts": {
+      "includeFiles": "public/guides/the-first-observation.pdf"
+    }
+  }
 }
