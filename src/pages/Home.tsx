@@ -51,6 +51,9 @@ export function Home() {
           <a href="#possibility" onClick={() => setMenu(false)}>
             Possibility
           </a>
+          <a href="/academy#courses" onClick={() => setMenu(false)}>
+            Courses
+          </a>
           <Link to="/library" onClick={() => setMenu(false)}>
             Book
           </Link>
