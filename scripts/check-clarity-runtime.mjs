@@ -7,5 +7,7 @@ execFileSync(process.execPath, ['node_modules/typescript/bin/tsc','--noEmit','fa
 const {default:handler}=await import(pathToFileURL(resolve('.qa/clarity-runtime/clarity-access.js')).href);
 const response={code:200,headers:{},setHeader(k,v){this.headers[k]=v},status(code){this.code=code;return this},json(data){this.data=data;return this}};
 await handler({method:'GET',query:{paid:'true',confirmed:'true'}},response);
-assert.equal(response.code,503);assert.equal(response.data.access,'unavailable');assert.equal(response.data.html,undefined);
-console.log('PASS: emitted Node ESM imports and unconfigured access response');
+assert.equal(response.code,410);
+assert.deepEqual(response.data, {error: 'This endpoint is no longer available.'});
+assert.match(response.headers['Cache-Control'], /no-store/);
+console.log('PASS: emitted Node ESM imports and retired route response');

@@ -94,6 +94,7 @@ function draft(body:Record<string,unknown>, version:string) {
   for (const [k,v] of Object.entries(answers)) { assert(keys.has(k));clean(v,6000); }
   return [clean(body.name,120),clean(body.answer_language,80),body.locale,JSON.stringify(answers),body.step,body.version];
 }
+let identityChecked = false;
 export async function handle(req:VercelRequest,res:VercelResponse,connect?:()=>Promise<PoolClient>) {
   res.setHeader('Cache-Control','no-store, private');res.setHeader('Referrer-Policy','no-referrer');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('X-Robots-Tag','noindex, nofollow, noarchive');
   const requestId = randomUUID();
@@ -121,6 +122,17 @@ export async function handle(req:VercelRequest,res:VercelResponse,connect?:()=>P
     assert(typeof body==='object'&&!Array.isArray(body)&&Buffer.byteLength(JSON.stringify(body))<=600000,413);
     stage='database_connection';
     if(connect)c=await connect();else {if(!pool){pool=new Pool({connectionString:databaseUrl(),ssl:{rejectUnauthorized:true},max:3,connectionTimeoutMillis:5000,statement_timeout:5000});attachDatabasePool(pool);}c=await pool.connect();}
+    // Emit one identity check per cold preview instance, solely to internal runtime logs.
+    if (!connect && process.env.VERCEL_ENV === 'preview' && !identityChecked) {
+      const identity = await c.query(`SELECT current_user AS role, session_user AS login,
+        has_schema_privilege(current_user,'discovery','CREATE') AS schema_create,
+        has_table_privilege(current_user,'discovery.participant','TRUNCATE') AS participant_truncate,
+        has_table_privilege(current_user,'discovery.participant','DELETE') AS participant_delete,
+        has_table_privilege(current_user,'discovery.session','INSERT') AS session_insert,
+        pg_has_role(current_user,(SELECT relowner FROM pg_class WHERE oid='discovery.participant'::regclass),'USAGE') AS participant_owner`);
+      console.info(JSON.stringify({event:'discovery_preview_identity',requestId,...identity.rows[0]}));
+      identityChecked = true;
+    }
     const ip=String(req.headers['x-real-ip']||req.socket.remoteAddress||'unknown');
     stage='rate_limit';
     await rate(c,hash(rateSalt()+':'+ip+':'+(action==='redeem'||action==='admin-login'?'login':'request')),action==='redeem'||action==='admin-login'?12:300);
