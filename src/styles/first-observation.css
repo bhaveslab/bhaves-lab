@@ -41,3 +41,8 @@
   .observation-details, .observation-next, .observation-sessions { padding-top: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { .first-observation * { transition: none !important; animation: none !important; } }
+
+/* The Observatory normally clips decorative scenes. This is a standalone
+   reading page: let the root viewport scroll normally, including on iOS. */
+html.first-observation-document { height: auto; min-height: 100%; overflow-x: hidden; overflow-y: auto; }
+html.first-observation-document body.observatory.first-observation { height: auto; min-height: 100%; overflow: visible; touch-action: auto; }
