@@ -1,0 +1,6 @@
+{
+  "name": "@vercel/node",
+  "version": "0.0.0-local",
+  "private": true,
+  "types": "index.d.ts"
+}
