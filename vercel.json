@@ -40,6 +40,11 @@
   ],
   "redirects": [
     {
+      "source": "/academy/:path+",
+      "destination": "/academy",
+      "permanent": false
+    },
+    {
       "source": "/game",
       "destination": "/",
       "permanent": false
