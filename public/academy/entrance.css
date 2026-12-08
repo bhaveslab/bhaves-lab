@@ -1,0 +1,233 @@
+.academy-intro {
+  background: #04090b;
+}
+
+.academy-intro > header,
+.academy-intro > footer {
+  display: none;
+}
+
+.academy-intro > main {
+  max-width: none;
+  padding: 0;
+}
+
+.entrance {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: clamp(24px, 5vh, 52px) clamp(12px, 5vw, 84px);
+  background:
+    radial-gradient(ellipse at 50% 44%, #143837 0%, #091416 48%, #04090b 80%);
+}
+
+.entrance::before,
+.entrance::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.entrance::before {
+  inset: 0;
+  background:
+    linear-gradient(151deg, transparent 49.7%, #29504f 50%, transparent 50.5%) left top / 50% 50% no-repeat,
+    linear-gradient(209deg, transparent 49.7%, #29504f 50%, transparent 50.5%) right top / 50% 50% no-repeat,
+    linear-gradient(29deg, transparent 49.7%, #254746 50%, transparent 50.5%) left bottom / 50% 50% no-repeat,
+    linear-gradient(-29deg, transparent 49.7%, #254746 50%, transparent 50.5%) right bottom / 50% 50% no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 11vw, #17343663 11vw calc(11vw + 1px));
+  mask-image: radial-gradient(ellipse, transparent 24%, #000 75%);
+}
+
+.entrance::after {
+  left: 8%;
+  right: 8%;
+  bottom: -34%;
+  height: 58%;
+  opacity: .55;
+  background: repeating-linear-gradient(90deg, #1e676375 0 1px, transparent 1px 8%);
+  transform: perspective(260px) rotateX(52deg);
+  mask-image: linear-gradient(transparent, #000 35%, transparent 90%);
+}
+
+.entrance-chamber {
+  width: min(100%, 970px);
+  text-align: center;
+}
+
+.entrance h1 {
+  margin: 0 0 clamp(18px, 3vh, 30px);
+  font: 400 clamp(1.55rem, 3.2vw, 2.4rem)/1.13 Georgia, serif;
+  letter-spacing: .06em;
+  color: #e6f5ee;
+}
+
+.entrance h1 span {
+  display: block;
+  margin-top: .55rem;
+  font: 600 .65rem/1.2 system-ui, sans-serif;
+  letter-spacing: .42em;
+  text-transform: uppercase;
+  color: #a1d9ce;
+}
+
+.entrance-frame {
+  position: relative;
+  padding: clamp(6px, 1.15vw, 15px);
+  border: 1px solid #436463;
+  background: linear-gradient(148deg, #274040, #0a1316 17%, #101e20 77%, #274040);
+  box-shadow: 0 26px 85px #000b, 0 0 60px #3bc4ae1e, inset 0 0 0 3px #060d0f;
+}
+
+.entrance-frame::before,
+.entrance-frame::after {
+  content: "";
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, #89f9e1, transparent);
+  box-shadow: 0 0 15px #66f5e0;
+  animation: entrance-glow 7s ease-in-out infinite alternate;
+}
+
+.entrance-frame::before { top: -1px; }
+.entrance-frame::after { bottom: -1px; }
+
+.entrance-screen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  isolation: isolate;
+  background: #040809;
+  box-shadow: 0 0 0 1px #050a0b;
+}
+
+.entrance-screen::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(0deg, #03090bd9, #04141649 60%, #03090b55),
+    url("/academy/bhave-si-lab-hero.jpg") right center / 190% auto;
+}
+
+.entrance-screen[data-state="complete"]::before {
+  background:
+    radial-gradient(ellipse, #245a4fb3, #041013f4 72%),
+    url("/academy/bhave-si-lab-hero.jpg") right center / 190% auto;
+}
+
+.entrance-screen video {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #040809;
+}
+
+.entrance-screen video:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: -3px;
+}
+
+.entrance-screen[data-state="playing"] video,
+.entrance-finish {
+  animation: entrance-reveal 480ms ease-out both;
+}
+
+.entrance-start,
+.entrance-finish {
+  display: grid;
+  justify-items: center;
+  gap: clamp(5px, 1.6vw, 18px);
+  padding: .5rem;
+}
+
+.entrance-start {
+  align-self: end;
+  margin-bottom: clamp(7px, 3.5%, 28px);
+}
+
+.entrance-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .8rem;
+  min-height: 46px;
+  padding: .7rem clamp(.8rem, 3vw, 1.65rem);
+  border: 1px solid #99ffdf;
+  background: #071d1deb;
+  box-shadow: 0 0 26px #64ffd650, inset 0 0 16px #69e7cb25;
+  color: #e4fff4;
+  font: 600 clamp(.79rem, 2.8vw, 1rem)/1.25 system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: box-shadow 200ms, background-color 200ms;
+}
+
+.entrance-action:hover,
+.entrance-action:focus-visible {
+  background: #153f39;
+  box-shadow: 0 0 32px #64ffd680;
+}
+
+.entrance-play-icon {
+  width: 0;
+  height: 0;
+  border-block: 5px solid transparent;
+  border-left: 8px solid currentColor;
+}
+
+.entrance-finish button {
+  min-height: 44px;
+  border: 0;
+  background: #061113c9;
+  color: #c9e9e2;
+  padding: .35rem .8rem;
+  font: inherit;
+  font-size: .8rem;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  cursor: pointer;
+}
+
+#entrance-status {
+  min-height: 1.5em;
+  margin: .8rem 0 0;
+  color: #acd0c9;
+  font-size: .8rem;
+  letter-spacing: .035em;
+}
+
+@keyframes entrance-glow {
+  from { opacity: .44; }
+  to { opacity: .9; }
+}
+
+@keyframes entrance-reveal {
+  from { opacity: .55; }
+  to { opacity: 1; }
+}
+
+@media (max-height: 650px) and (orientation: landscape) {
+  .entrance-chamber { width: min(100%, 115vh); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entrance-frame::before,
+  .entrance-frame::after,
+  .entrance-screen[data-state="playing"] video,
+  .entrance-finish { animation: none; }
+  .entrance-action { transition: none; }
+}

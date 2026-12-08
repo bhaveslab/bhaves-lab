@@ -28,22 +28,31 @@
 #courses-view .development-list{margin:1.5rem 0 0;border-top:1px solid #345452}
 #courses-view .development-list summary{font:600 .95rem/1.4 system-ui,sans-serif;color:var(--mint);padding:1rem 0;cursor:pointer}
 @media(max-width:640px){#courses-view a.study-resource{grid-template-columns:minmax(0,1fr);gap:.8rem;padding:.95rem}#courses-view .resource-action{justify-self:start}#courses-view .shelf{padding:16px}#courses-view .resource-copy strong{font-size:1.2rem}}
-</style><style>.orientation-videos{display:grid;gap:1.5rem;margin-bottom:2rem}.orientation-video{margin:0}.orientation-video figcaption{color:var(--mint);margin-bottom:.5rem}.orientation-video video{display:block;width:100%;height:auto;object-fit:contain;background:#071214;border:1px solid var(--edge);border-radius:5px}#courses-view .door-resource-development,#courses-view .door-economic-development,#courses-view .door-expression,#courses-view .door-lifestyle-development{background-image:linear-gradient(115deg,#102b2c,#071214);min-height:clamp(112px,18vw,210px)}.separate-program{margin-top:1.5rem;border:1px solid var(--edge);padding:1rem;background:var(--panel)}#resource-form label{display:block;margin:1rem 0}#resource-form textarea{display:block;width:100%;min-height:90px;background:#071416;color:var(--ink);border:1px solid var(--edge);padding:.7rem;font:inherit}</style><style>#courses-view .door-resource-development{background-image:linear-gradient(90deg,#03141688,transparent 75%),url(/academy/room-resource-development.svg)}#courses-view .door-economic-development{background-image:linear-gradient(90deg,#03141688,transparent 75%),url(/academy/room-economic-development.svg)}#courses-view .door-expression{background-image:linear-gradient(90deg,#03141688,transparent 75%),url(/academy/room-expression.svg)}#courses-view .mentor-art{border:1px solid var(--edge);border-radius:4px;margin-bottom:.75rem}#courses-view .mentor-art:after{display:none}</style></head><body>
+</style><style>#courses-view .door-resource-development,#courses-view .door-economic-development,#courses-view .door-expression,#courses-view .door-lifestyle-development{background-image:linear-gradient(115deg,#102b2c,#071214);min-height:clamp(112px,18vw,210px)}.separate-program{margin-top:1.5rem;border:1px solid var(--edge);padding:1rem;background:var(--panel)}#resource-form label{display:block;margin:1rem 0}#resource-form textarea{display:block;width:100%;min-height:90px;background:#071416;color:var(--ink);border:1px solid var(--edge);padding:.7rem;font:inherit}</style><style>#courses-view .door-resource-development{background-image:linear-gradient(90deg,#03141688,transparent 75%),url(/academy/room-resource-development.svg)}#courses-view .door-economic-development{background-image:linear-gradient(90deg,#03141688,transparent 75%),url(/academy/room-economic-development.svg)}#courses-view .door-expression{background-image:linear-gradient(90deg,#03141688,transparent 75%),url(/academy/room-expression.svg)}#courses-view .mentor-art{border:1px solid var(--edge);border-radius:4px;margin-bottom:.75rem}#courses-view .mentor-art:after{display:none}</style><link rel="stylesheet" href="/academy/entrance.css"></head><body class="academy-intro">
 <header><div class="inner nav"><a class="brand" href="#academy">Bhavé SI <small>ACADEMY</small></a><nav class="navlist" aria-label="Primary"><a href="#academy">Entrance</a><a href="#welcome">Welcome</a><a href="#courses">Study rooms</a><a href="#resources">Resources</a></nav></div></header>
 <main id="top" class="inner">
-<div id="academy-view">
-<section class="academy-entry" aria-labelledby="welcome"><div class="panorama"><img src="/academy/bhave-si-lab-hero.jpg" width="1640" height="920" fetchpriority="high" alt="Bhavé SI seated in the observatory. Bhavé’s Lab. Life is already in motion."></div><div class="threshold"><h1 id="welcome">Bhavé SI Academy</h1><a class="primary" href="#welcome">Enter the Academy →</a></div></section>
-</div>
-<section class="room" id="welcome-view" hidden><h1>Welcome to the Academy.</h1><div class="study"><div class="orientation-videos">
-<figure class="orientation-video">
-  <figcaption id="academy-welcome-video">AC-000 · Academy Welcome</figcaption>
-  <video aria-labelledby="academy-welcome-video" width="910" height="512" controls playsinline preload="none" src="/api/academy-access?action=orientation-media&amp;video=ac-000">Your browser does not support inline video.</video>
-</figure>
-<figure class="orientation-video">
-  <figcaption id="academy-tour-video">AC-001 · Academy Tour</figcaption>
-  <video aria-labelledby="academy-tour-video" width="930" height="512" controls playsinline preload="none" src="/api/academy-access?action=orientation-media&amp;video=ac-001">Your browser does not support inline video.</video>
-</figure>
-</div><h2>Take your time.</h2><p>The Being is the Source. Intelligence is what the Being expresses. Through Discovery, we organize their expressed intelligence so they can recognize themselves as a natural resource.</p><p>This is not a race to complete a course. Observe fully what is available before deciding what it is. Here we teach, demonstrate, experiment, document and return to what we observe.</p><p>Choose the study room that matches what you want to explore. You can return to shared resources at any point.</p><a class="primary" href="#courses">Explore study rooms →</a></div></section><section class="room" id="courses-view" hidden><h1>The study rooms</h1>
+<section id="academy-view" class="entrance" aria-labelledby="entrance-title">
+  <div class="entrance-chamber">
+    <h1 id="entrance-title">Bhavé SI <span>Academy</span></h1>
+    <div class="entrance-frame">
+      <div class="entrance-screen" data-state="ready">
+        <video id="entrance-video" aria-label="Academy Welcome" tabindex="0" controls controlslist="nodownload" playsinline preload="none" hidden></video>
+        <div class="entrance-start">
+          <button id="entrance-play" class="entrance-action" type="button">
+            <span class="entrance-play-icon" aria-hidden="true"></span>
+            <span>Play Academy Welcome</span>
+          </button>
+        </div>
+        <div class="entrance-finish" hidden>
+          <a id="entrance-enter" class="entrance-action" href="#courses">Enter the Academy <span aria-hidden="true">→</span></a>
+          <button id="entrance-replay" type="button">Replay introduction</button>
+        </div>
+      </div>
+    </div>
+    <p id="entrance-status" role="status"></p>
+  </div>
+</section>
+<section class="room" id="courses-view" hidden><h1 tabindex="-1">The study rooms</h1>
 <p class="room-intro">Choose a room to explore its courses, practices and resources.</p>
 <details><summary class="door door0"><span>Consciousness</span></summary><div class="shelf"><p class="shelf-intro">Explore how observation, perception and choice shape your everyday experience.</p><h3>Start here</h3>
 <a class="study-resource" href="/academy/course-unlimited-possibilities"><div class="resource-copy"><span class="resource-kind">TEST ENROLLMENT ONLY · FREE SAMPLE</span><strong>Unlimited Possibilities</strong><p>Observe what happened, recognize the meaning you gave it, and explore another choice.</p></div><span class="resource-action">Explore course →</span></a>
@@ -61,7 +70,9 @@
 <article class="study" aria-live="polite"><p class="over" id="stage">Observe</p><h2 id="lt">What did you actually notice?</h2><div id="body"></div><div class="lessonFooter"><button id="next" class="primary" type="button">Next exercise</button><a class="secondary" href="#courses">Back to course library</a><a class="secondary" href="/academy/observation-sheet">Open the observation sheet</a></div></article></div></div>
 </main>
 <footer style="margin-top:40px"><div class="inner">Bhavé SI Academy · Private design preview. No enrollment, payments, or student records.</div></footer>
-<script>
+<script type="module">
+import { setupEntrance } from "/academy/entrance.js";
+const entrance = setupEntrance();
 const parts=[
  ['Observe','What did you actually notice?','<p>Pick one ordinary moment from today: a conversation, the urge to reply, or the moment you changed your mind. Take a breath and note how you were arriving at it before trying to explain it.</p><div class="example"><p><strong>Example:</strong> At noon I sent a message. At three I checked my phone and hadn’t seen a reply. My shoulders were tight and I checked twice more.</p></div><p>Write what you could see, hear, or feel directly. You can leave anything you didn’t observe as “I don’t know yet.”</p>'],
  ['Separate','What did you add to it?','<p>Read the observation back. Write what you assumed it meant on a separate line, then notice what that assumption made you want to do.</p><div class="example"><p><strong>Observation:</strong> No reply was visible at three.</p><p><strong>Interpretation:</strong> “They’re annoyed with me.”</p><p><strong>What I don’t know:</strong> Whether they’ve read the message or how they feel about it.</p></div><p>You don’t have to talk yourself out of the first interpretation. Try naming one other possibility that fits the same facts. Then notice whether it changes what you choose to do.</p>'],
@@ -70,10 +81,12 @@ const parts=[
 const home=document.querySelector('#academy-view'),lesson=document.querySelector('#lesson-view'), next=document.querySelector('#next'); let step=0;
 function stage(i){step=i; const [ey,title,copy]=parts[i];document.querySelector('#stage').textContent=ey;document.querySelector('#lt').textContent=title;document.querySelector('#body').innerHTML=copy;document.querySelectorAll('[data-step]').forEach((b,k)=>k===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));next.textContent=i===2?'Review from the start':'Next exercise';}
 function route(){
- const rooms=['academy','welcome','courses','resources','si','meditation','lesson'];
- const key=rooms.includes(location.hash.slice(1))?location.hash.slice(1):'academy';
+ const rooms=['academy','courses','resources','si','meditation','lesson'];
+ const hash=location.hash.slice(1);
+ const key=rooms.includes(hash)?hash:'academy';
  for(const name of rooms) document.getElementById(name+'-view').hidden=name!==key;
- if(key!=='welcome') document.querySelectorAll('.orientation-video video').forEach(video=>video.pause());
+ document.body.classList.toggle('academy-intro',key==='academy');
+ if(key!=='academy') entrance.pause();
  window.scrollTo(0,0);
 }
 document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>stage(Number(b.dataset.step))));next.addEventListener('click',()=>stage((step+1)%parts.length));addEventListener('hashchange',route);stage(0);route();
