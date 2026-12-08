@@ -1,10 +1,12 @@
 import pg from 'pg';
 import Stripe from 'stripe';
+import { serveOrientationMedia } from './_lib/academy/orientation-media.mjs';
 import { startCheckout, entitled, readProgress, advance, steps, lesson } from './_lib/academy/course.mjs';
 import { cookieName, identity, readSession, redeem } from './_lib/academy/access.mjs';
 let pool;
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'private, no-store');
+  if (req.query?.action === 'orientation-media') return serveOrientationMedia(req, res);
   const url = process.env.ACADEMY_PREVIEW_DATABASE_URL;
   const origin = process.env.ACADEMY_PREVIEW_ORIGIN || (process.env.VERCEL_URL && 'https://' + process.env.VERCEL_URL);
   if (process.env.VERCEL_ENV !== 'preview' || !url || !origin) return res.status(404).end();
