@@ -189,7 +189,11 @@
   border-left: 8px solid currentColor;
 }
 
+.entrance-secondary,
 .entrance-finish button {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
   min-height: 44px;
   border: 0;
   background: #061113c9;

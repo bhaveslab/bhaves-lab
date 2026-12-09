@@ -4,6 +4,8 @@ const sequence = [
   { id: 'ac-002', title: 'Academy Outro' },
 ];
 
+const completionKey = 'bhave-si-academy-intro-complete';
+
 export function setupEntrance() {
   const screen = document.querySelector('.entrance-screen');
   const video = document.querySelector('#entrance-video');
@@ -11,17 +13,24 @@ export function setupEntrance() {
   const play = document.querySelector('#entrance-play');
   const finish = document.querySelector('.entrance-finish');
   const enter = document.querySelector('#entrance-enter');
+  const skip = document.querySelector('#entrance-skip');
   const replay = document.querySelector('#entrance-replay');
   const status = document.querySelector('#entrance-status');
   const entrance = document.querySelector('#academy-view');
   let index = 0;
 
-  function offerPlayback() {
+  try {
+    skip.hidden = localStorage.getItem(completionKey) !== 'true';
+  } catch {
+    // The introduction still works when browser storage is unavailable.
+  }
+
+  function offerPlayback(moveFocus = true) {
     screen.dataset.state = 'ready';
     play.lastElementChild.textContent = 'Play ' + sequence[index].title;
     start.hidden = false;
     video.hidden = true;
-    if (!entrance.hidden) play.focus({ preventScroll: true });
+    if (moveFocus && !entrance.hidden) play.focus({ preventScroll: true });
   }
 
   function playChapter(moveFocus = false) {
@@ -60,6 +69,12 @@ export function setupEntrance() {
       playChapter();
       return;
     }
+    skip.hidden = false;
+    try {
+      localStorage.setItem(completionKey, 'true');
+    } catch {
+      // The current visit can still use the completed state.
+    }
     video.hidden = true;
     screen.dataset.state = 'complete';
     finish.hidden = false;
@@ -70,13 +85,24 @@ export function setupEntrance() {
     index = 0;
     playChapter(true);
   });
-  enter.addEventListener('click', () => {
+  function focusStudyRooms() {
     window.addEventListener('hashchange', () => {
       if (location.hash === '#courses') {
         requestAnimationFrame(() => document.querySelector('#courses-view h1').focus());
       }
     }, { once: true });
-  });
+  }
+  enter.addEventListener('click', focusStudyRooms);
+  skip.addEventListener('click', focusStudyRooms);
 
-  return { pause: () => video.pause() };
+  return {
+    pause() {
+      video.pause();
+      if (finish.hidden) return;
+      finish.hidden = true;
+      status.textContent = '';
+      index = 0;
+      offerPlayback(false);
+    },
+  };
 }
