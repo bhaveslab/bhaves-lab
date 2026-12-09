@@ -117,13 +117,13 @@
   inset: 0;
   background:
     linear-gradient(0deg, #03090bd9, #04141649 60%, #03090b55),
-    url("/academy/bhave-si-lab-hero.jpg") right center / 190% auto;
+    url("/academy/academy-entrance.webp") center / cover;
 }
 
 .entrance-screen[data-state="complete"]::before {
   background:
     radial-gradient(ellipse, #245a4fb3, #041013f4 72%),
-    url("/academy/bhave-si-lab-hero.jpg") right center / 190% auto;
+    url("/academy/academy-entrance.webp") center / cover;
 }
 
 .entrance-screen video {
