@@ -3,7 +3,7 @@ import { pipeline } from 'node:stream/promises';
 
 const orientationVideos = new Map([
   ['ac-000', 'academy/ac-000-welcome.mp4'],
-  ['ac-001', 'academy/ac-001-tour.mp4'],
+  ['ac-001', 'academy/ac-001-tour-dialogue-v2.mp4'],
   ['ac-002', 'academy/ac-002-outro.mp4'],
 ]);
 
