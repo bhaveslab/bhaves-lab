@@ -35,10 +35,23 @@ async function refresh() {
   if(section.status===403){el('buy').hidden=false;el('instruction').textContent='Enroll to open the classroom.';el('status').textContent='Private test enrollment';return;}
   if(!section.ok)throw Error('The classroom is unavailable. Your progress is saved.');
   const data=await section.json();step=data.step;renderClassroom(data);
+  const outline = el('classroom-outline');
+  outline.replaceChildren(...phases.map(({title}, index) => {
+    const item = document.createElement('li');
+    item.textContent = title;
+    if (index === data.step) item.setAttribute('aria-current', 'step');
+    return item;
+  }));
+  el('media-pending').hidden = data.hasVideo;
   el('status').textContent=data.completed?'Practice completed':data.title;
   el('instruction').textContent=data.instruction;el('next').hidden=data.completed;
   if(data.hasVideo){el('media').src='/api/academy-access?action=media';el('media').hidden=false;}
 }
+el('media').addEventListener('error', () => {
+  el('media').hidden = true;
+  el('media-pending').textContent = 'Lesson media is temporarily unavailable.';
+  el('media-pending').hidden = false;
+});
 function run(fn){return async e=>{e?.preventDefault();const button=e?.submitter??e?.currentTarget;if(button)button.disabled=true;
   try{await fn();}catch(error){el('status').textContent=error.message;}finally{if(button)button.disabled=false;}};}
 el('login').onsubmit=run(async()=>{const field=el('login').querySelector('input');const r=await api('','POST',{invitation:field.value});field.value='';if(!r.ok)throw Error('Sign-in could not be completed.');await refresh();});

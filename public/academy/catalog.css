@@ -1,0 +1,30 @@
+:root { color-scheme: dark; font-family: system-ui, sans-serif; background: #070e11; color: #f0f8f6; }
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.6; }
+a { color: #a7f1e4; }
+a:focus-visible { outline: 2px solid #a7f1e4; outline-offset: 4px; }
+.catalog-wrap { width: min(100% - 2rem, 68rem); margin-inline: auto; }
+.catalog-nav { border-bottom: 1px solid #224043; padding: 1rem 0; }
+.catalog-brand { color: inherit; font: 1.18rem Georgia, serif; text-decoration: none; }
+main.catalog-wrap { padding-block: 1.4rem 4rem; }
+h1, h2, h3 { font: 400 1.65rem/1.12 Georgia, serif; margin: 0 0 .55rem; }
+h1 { font-size: clamp(2.5rem, 7vw, 5rem); }
+h3 { font-size: 1.4rem; }
+p { color: #becfca; }
+.catalog-back { display: inline-flex; min-height: 44px; align-items: center; }
+.catalog-cover { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 19rem; align-items: end; position: relative; isolation: isolate; overflow: hidden; background: #122329; border: 1px solid #385957; border-radius: .5rem; margin-bottom: 1.5rem; }
+.catalog-cover::after { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, #040c11 2%, #071217cc 35%, #07121711); }
+.catalog-cover img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.catalog-cover > div { padding: clamp(1rem, 5vw, 3rem); }
+.catalog-cover p { margin-bottom: 0; max-width: 58ch; }
+.catalog-label { color: #a7e5d7; font-size: .8rem; }
+.catalog-cover .catalog-label, .catalog-card .catalog-label { display: block; margin-bottom: .6rem; }
+.catalog-panel { margin-top: 1.3rem; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid #294544; border-radius: .5rem; background: #0e1a1e; }
+.catalog-panel p:last-child { margin-bottom: 0; }
+.catalog-panel video { width: 100%; max-height: 32rem; }
+.catalog-muted { color: #a9c0bc; }
+.catalog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .8rem; padding: 0; list-style: none; }
+.catalog-card { display: block; height: 100%; padding: 1rem; border-radius: .35rem; color: inherit; background: #071417; border: 1px solid #385957; text-decoration: none; }
+.catalog-card:hover { border-color: #a7f1e4; }
+.catalog-card p { margin-bottom: 0; }
+.catalog-button { display: inline-flex; align-items: center; min-height: 44px; margin: .5rem .75rem .25rem 0; padding: .45rem .8rem; border: 1px solid #638e84; border-radius: .3rem; text-decoration: none; }
