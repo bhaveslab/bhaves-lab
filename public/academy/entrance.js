@@ -1,7 +1,7 @@
-// Append AC-002 here after its approved asset is available through the media route.
 const sequence = [
   { id: 'ac-000', title: 'Academy Welcome' },
   { id: 'ac-001', title: 'Academy Tour' },
+  { id: 'ac-002', title: 'Academy Outro' },
 ];
 
 export function setupEntrance() {
