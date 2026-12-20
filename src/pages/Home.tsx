@@ -3,6 +3,7 @@ import "../styles/observatory.css";
 import { ObservationField } from "../components/ObservationField";
 import { Link } from "../router";
 import "../styles/experience-paths.css";
+import "../styles/home-guide.css";
 
 export function Home() {
   const [menu, setMenu] = useState(false);
@@ -54,6 +55,9 @@ export function Home() {
           <Link to="/library" onClick={() => setMenu(false)}>
             I Am a Natural Resource
           </Link>
+          <a href="/academy" onClick={() => setMenu(false)}>Academy</a>
+          <a href="/first-observation">Begin Here</a>
+          <a href="https://shop.bhaveslab.com/">Store</a>
           <Link to="/sessions" onClick={() => setMenu(false)}>
             Sessions
           </Link>
@@ -209,6 +213,27 @@ export function Home() {
           <Link to="/sessions" className="game-invitation-link">
             Explore Possibility Sessions <span aria-hidden="true">↗</span>
           </Link>
+        </section>
+        <section className="home-guide" aria-labelledby="home-guide-heading">
+          <div className="home-guide-copy">
+            <p className="lab-kicker">BEGIN HERE.</p>
+            <h2 id="home-guide-heading">The First <em>Observation</em></h2>
+            <p className="home-guide-subtitle">A Starting Point for Possibility</p>
+            <p className="home-guide-intro">
+              Life is already in motion.<br />
+              Observe what is. Explore what’s possible.
+            </p>
+            <a className="lab-button home-guide-download" href="/guides/the-first-observation.pdf" download>
+              Download the Guide
+            </a>
+          </div>
+          <img
+            src="/guides/the-first-observation-cover.webp"
+            width="849"
+            height="1200"
+            loading="lazy"
+            alt="Cover of The First Observation"
+          />
         </section>
         <div className="observatory-signature">
           <span aria-hidden="true">∞</span>

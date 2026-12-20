@@ -53,6 +53,38 @@ export function Library() {
         <p className="library-lede">Observe what is here. Explore what is possible. Resources for the life already in motion.</p>
         <p role="status">{error}</p>
         {new URLSearchParams(window.location.search).get("tee")==="return" && <p role="status">Thank you for visiting checkout. Check your email for payment confirmation and order details.</p>}
+        <section className="library-shelf education-shelf" aria-labelledby="education-heading">
+          <div className="library-shelf-heading">
+            <p className="library-volume">RESOURCE CENTER</p>
+            <h2 id="education-heading">Education</h2>
+          </div>
+          <p className="library-lede">Explore four areas of everyday life through observation and small practical experiments.</p>
+          <div className="education-grid">
+            <article className="education-entry">
+              <h3>Awareness &amp; Choices</h3>
+              <p>Notice how you feel, separate what happened from what you assumed, and explore another choice in an everyday situation.</p>
+              <a className="library-back" href="/first-observation">The First Observation — free guide</a>
+              <p className="library-availability">Full course: In development</p>
+            </article>
+            <article className="education-entry">
+              <h3>Meditation &amp; Daily Practice</h3>
+              <p>Notice how your body feels before and after a short pause, and find a simple practice you can repeat each day.</p>
+              <a className="library-back" href="/academy#meditation">A quiet moment — free written practice</a>
+              <p className="library-availability">Full curriculum: In development</p>
+            </article>
+            <article className="education-entry">
+              <h3>Expression &amp; Relationships</h3>
+              <p>Separate what you know from what you assume, find your own words, and notice what happens when you communicate.</p>
+              <p className="library-availability">In development</p>
+            </article>
+            <article className="education-entry">
+              <h3>Working with SI, Money &amp; Lifestyle</h3>
+              <p>Use SI to identify what you already have, shape one idea into a small offer, and track actual costs, responses, and results.</p>
+              <a className="library-back" href="/academy#si">Bring one task — free written practice</a>
+              <p className="library-availability">Money and lifestyle curriculum: In development</p>
+            </article>
+          </div>
+        </section>
         <section className="library-shelf" aria-label="Bhavé’s Lab collection">
           <div className="library-grid">
             <article className="library-book">

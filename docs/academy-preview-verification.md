@@ -1,0 +1,11 @@
+# Discovery stabilization and Academy preview
+
+The stabilization deployment dpl_9UjCcbbRKcdD8RdTDvgLBGVkYxWm runs commit 96fb677. Its branch-specific Discovery connection uses discovery_preview_app. Private runtime request 88d2a760-dd28-46f7-a20d-58e5938c8f6b identified both the session and effective role. Participant ownership, DELETE, TRUNCATE and schema creation were false. Reviewer-session INSERT was true. The anonymous reviewer list returned 401. Remove the branch-specific override and redeploy the known-good branch revision to revert to the inherited configuration if an authorized rollback is required.
+
+Recovery snapshot snap-bold-shadow-bcjbpasj was restored to separate preview branch br-frosty-moon-bczwwvyh. Counts and content checksums matched for six tables before the compatibility test. A fictional invite, draft, submission and receipt worked on the target. The fictional recovery record was absent from the source.
+
+On the restricted hosted deployment a reviewer signed in, reloaded the desk, issued a fictional invitation, and opened the participant welcome. Five fictional answers survived a reload. The participant submitted 25 answers across five sections and received a receipt. The reviewer saw 25 answers and initiated a JSON download. Export contents were not parsed in this run.
+
+The staged Academy API exposes GET for session identity, POST for private invitation redemption and DELETE for logout. Preview runtime configuration needs ACADEMY_PREVIEW_DATABASE_URL and ACADEMY_PREVIEW_ORIGIN. The origin must match the browser origin exactly. Apply db/academy.sql as migration owner only. An Academy runtime role requires schema USAGE, SELECT on the three tables, UPDATE(redeemed_at) on invitation, INSERT(digest,account_id,expires_at) and DELETE on session. Account provisioning and invitation issuance belong to an independently authorized operator. No production schema or deployment is part of this checkpoint.
+
+Run tests/academy-access.test.mjs with node --test and PGLITE_TEST_MODULE pointing to the installed embedded PostgreSQL module. The standard build also requires the private, hash-verified Discovery questionnaire configuration. Supply it through the existing secure deployment configuration.

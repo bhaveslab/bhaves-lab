@@ -51,3 +51,11 @@
 .library-single .library-book-copy button.lab-button{cursor:pointer}
 .library-single .library-book-copy button:disabled{cursor:wait;opacity:.65}
 @media(max-width:700px){.library-single .library-grid{gap:40px}.library-single .library-book + .library-book{padding-top:40px}}
+
+/* Education resources use the existing collection palette and typography. */
+.education-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}
+.education-entry{min-width:0;border:1px solid #315054;padding:clamp(18px,3vw,30px);background:#09191d}
+.education-entry h3{font:400 clamp(23px,2.8vw,32px)/1.2 Georgia,serif;margin:0 0 14px}
+.education-entry p:not(.library-availability){color:#d0e0da;font-size:15px;line-height:1.7}
+.education-entry .library-availability{margin-bottom:0}
+@media(max-width:700px){.education-grid{grid-template-columns:1fr}}
