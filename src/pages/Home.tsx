@@ -56,7 +56,7 @@ export function Home() {
             I Am a Natural Resource
           </Link>
           <a href="/academy" onClick={() => setMenu(false)}>Academy</a>
-          <a href="/the-living-retreat#destinations">Destinations</a>
+          <a href="/the-living-retreat#destinations">The Living Retreats</a>
           <a href="/first-observation">Begin Here</a>
           <a href="https://shop.bhaveslab.com/">Store</a>
           <Link to="/sessions" onClick={() => setMenu(false)}>
