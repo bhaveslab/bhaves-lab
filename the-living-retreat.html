@@ -66,17 +66,15 @@
         </dl>
       </div>
     </section>
-    <section id="destinations" class="wrap section edition" aria-labelledby="destination-title">
-      <figure>
-        <img src="{{retreat.photograph}}" alt="{{retreat.photographAlt}}" width="{{retreat.photographWidth}}" height="{{retreat.photographHeight}}" loading="lazy" decoding="async" />
-        <figcaption>{{retreat.photographCaption}}</figcaption>
-      </figure>
-      <div>
-        <p class="eyebrow">Destinations</p>
-        <h2 id="destination-title">{{retreat.location}} — <em>{{retreat.edition}}.</em></h2>
-        <!-- retreat-dates -->
-        <p>{{retreat.description}}</p>
-      </div>
+    <section id="destinations" class="wrap section" aria-labelledby="destination-title">
+      <p class="eyebrow">Destinations</p>
+      <h2 id="destination-title">{{retreat.location}} — <em>{{retreat.edition}}.</em></h2>
+      <dl class="edition-details">
+        <div><dt>Location</dt><dd>{{retreat.locationDetails}}</dd></div>
+        <div><dt>Retreat dates</dt><dd>{{retreat.dates}}</dd></div>
+      </dl>
+      <p class="edition-description">{{retreat.description}}</p>
+      <!-- retreat-gallery -->
     </section>
     <section id="host" class="host" aria-labelledby="host-title">
       <div class="wrap section split">

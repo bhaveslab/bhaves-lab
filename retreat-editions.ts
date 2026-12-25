@@ -1,11 +1,12 @@
 type RetreatEdition = {
   location: string;
+  country: string;
   edition: string;
   dates: string;
   description: string;
   socialDescription: string;
   hero: { desktop: string; mobile: string; social: string; alt: string; width: number; height: number };
-  photograph: { src: string; alt: string; caption: string; width: number; height: number };
+  gallery: { src: string; alt: string; caption: string; width: number; height: number }[];
   credits: { title: string; source: string; license: string; licenseUrl: string }[];
   productHandle: string;
   reservationsOpen: boolean;
@@ -17,6 +18,7 @@ export const featuredRetreatEdition = "tulum-edition-one";
 export const retreatEditions: Record<string, RetreatEdition> = {
   "tulum-edition-one": {
     location: "Tulum",
+    country: "Mexico",
     edition: "Edition One",
     dates: "",
     description: "On Mexico’s Caribbean coast, Tulum is the setting for The Living Retreat’s first edition. Listen to Spanish as it’s spoken day to day, take in the flavors and rhythms of the region, and see what catches your attention when you give yourself time to look.",
@@ -29,13 +31,22 @@ export const retreatEditions: Record<string, RetreatEdition> = {
       width: 1680,
       height: 1120,
     },
-    photograph: {
-      src: "/retreat/merida-market.webp",
-      alt: "Tortillas and fresh produce at a market stall in Mérida, Yucatán",
-      caption: "Tortillas and produce at a market in Mérida, Yucatán.",
-      width: 1100,
-      height: 920,
-    },
+    gallery: [
+      {
+        src: "/retreat/tulum-820.webp",
+        alt: "Palms overlooking the turquoise Caribbean in Tulum",
+        caption: "The Caribbean coast in Tulum.",
+        width: 820,
+        height: 547,
+      },
+      {
+        src: "/retreat/merida-market.webp",
+        alt: "Tortillas and fresh produce at a market stall in Mérida, Yucatán",
+        caption: "Tortillas and produce at a market in Mérida, Yucatán.",
+        width: 1100,
+        height: 920,
+      },
+    ],
     credits: [
       {
         title: "Tulum coast by Amar Preciado",

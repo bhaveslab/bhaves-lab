@@ -19,7 +19,7 @@ const retreatEditionMarkup: Plugin = {
       const edition = retreatEditions[featuredRetreatEdition];
       if (!edition) throw new Error("The featured Living Retreat edition is missing.");
 
-      const { hero, photograph } = edition;
+      const { hero } = edition;
       const values: Record<string, string> = {
         title: `${edition.location} — ${edition.edition}`,
         location: edition.location,
@@ -32,11 +32,8 @@ const retreatEditionMarkup: Plugin = {
         heroAlt: hero.alt,
         heroWidth: String(hero.width),
         heroHeight: String(hero.height),
-        photograph: photograph.src,
-        photographAlt: photograph.alt,
-        photographCaption: photograph.caption,
-        photographWidth: String(photograph.width),
-        photographHeight: String(photograph.height),
+        locationDetails: [edition.location, edition.country].filter(Boolean).join(", "),
+        dates: edition.dates || "To be announced",
       };
 
       const reservation = edition.reservationsOpen && edition.productHandle
@@ -47,13 +44,17 @@ const retreatEditionMarkup: Plugin = {
         `<a href="${escapeHtml(source)}">${escapeHtml(title)}</a> (<a href="${escapeHtml(licenseUrl)}">${escapeHtml(license)}</a>)`,
       ).join(" · ");
 
+      const gallery = edition.gallery.map(({ src, alt, caption, width, height }) =>
+        `<figure><img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" width="${width}" height="${height}" loading="lazy" decoding="async" /><figcaption>${escapeHtml(caption)}</figcaption></figure>`,
+      ).join("\n");
+
       return html
         .replace("<!-- retreat-credits -->", credits ? `<p>Photography: ${credits}</p>` : "")
         .replace(/{{retreat\.(\w+)}}/g, (_, key: string) => {
           if (!(key in values)) throw new Error(`Unknown Living Retreat field: ${key}`);
           return escapeHtml(values[key]);
         })
-        .replace("<!-- retreat-dates -->", edition.dates ? `<p class="edition-dates">${escapeHtml(edition.dates)}</p>` : "")
+        .replace("<!-- retreat-gallery -->", gallery ? `<div class="edition-gallery"><h3>Gallery</h3><div class="gallery-grid">${gallery}</div></div>` : "")
         .replace("<!-- retreat-reservation -->", reservation);
     },
   },

@@ -56,7 +56,7 @@ p { margin: 1rem 0 0; }
 .hero-link span { transition: transform .2s ease; }
 .hero-link:hover span { transform: translateY(.2rem); }
 .section { padding-block: clamp(var(--space-7), 9vw, var(--space-10)); }
-.split, .edition { display: grid; gap: var(--space-5); align-items: center; }
+.split { display: grid; gap: var(--space-5); align-items: center; }
 .copy p:first-child { margin-top: 0; }
 .principle, .host-role { font: 600 clamp(1.6rem, 3vw, 2.1rem)/1.2 var(--font-display); }
 .host-portrait { display: block; width: min(100%, 19rem); height: auto; margin-top: var(--space-5); }
@@ -64,6 +64,28 @@ p { margin: 1rem 0 0; }
 .experience-grid { display: grid; gap: var(--space-5); margin: 2.5rem 0 0; }
 .experience-grid > div { border-top: 2px solid var(--lab-rule); padding-top: 1.25rem; }
 dd { margin: .7rem 0 0; max-width: 34ch; }
+.edition-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-8);
+  margin: var(--space-5) 0;
+  padding: var(--space-4) var(--space-5);
+  background: var(--lab-surface);
+  border: 1px solid var(--lab-rule);
+}
+.living-retreat .edition-details dt {
+  color: var(--cyan);
+  font: var(--weight-semibold) var(--text-sm)/var(--leading-normal) var(--font-body);
+}
+.edition-details dd { margin: var(--space-1) 0 0; }
+.edition-description { max-width: 65ch; }
+.edition-gallery { margin-top: var(--space-7); }
+.edition-gallery h3 {
+  margin: 0 0 var(--space-4);
+  font: var(--weight-semibold) var(--text-title-1)/var(--leading-snug) var(--font-display);
+}
+.gallery-grid { display: grid; gap: var(--space-5); }
+.gallery-grid img { aspect-ratio: 3 / 2; object-fit: cover; }
 figure { margin: 0; }
 figure img { display: block; width: 100%; height: auto; }
 figcaption { font-size: var(--text-sm); color: var(--muted); margin-top: var(--space-2); }
@@ -79,9 +101,9 @@ figcaption { font-size: var(--text-sm); color: var(--muted); margin-top: var(--s
     background: radial-gradient(ellipse 91% 126% at 0% 100%, var(--lab-ground) 0%, color-mix(in srgb, var(--lab-ground) 85%, transparent) 42%, transparent 82%);
   }
   .split { grid-template-columns: 1fr .9fr; }
-  .edition { grid-template-columns: 1fr 1fr; }
-  .split, .edition { gap: clamp(2rem, 6vw, 6rem); }
+  .split { gap: clamp(2rem, 6vw, 6rem); }
   .experience-grid { grid-template-columns: repeat(3, 1fr); }
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-link, .hero-link span { transition: none; }
