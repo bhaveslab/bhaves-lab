@@ -1,3 +1,14 @@
+html.living-retreat-document {
+  min-height: 100%;
+  overflow-y: auto;
+}
+
+body.living-retreat {
+  min-height: 100%;
+  overflow: visible;
+  touch-action: pan-y pinch-zoom;
+}
+
 .living-retreat { margin: 0; font: 1.125rem/var(--leading-relaxed) var(--font-body); }
 .wrap { width: min(88%, var(--container-max)); margin-inline: auto; }
 .site-header, .site-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-5); padding-block: .65rem; }
