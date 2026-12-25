@@ -22,6 +22,10 @@
       "destination": "/discovery"
     },
     {
+      "source": "/the-living-retreat",
+      "destination": "/the-living-retreat.html"
+    },
+    {
       "source": "/first-observation",
       "destination": "/first-observation.html"
     },
