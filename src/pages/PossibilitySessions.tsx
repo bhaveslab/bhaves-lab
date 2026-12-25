@@ -1,4 +1,6 @@
 import { useEffect } from "react";
+import { ExperienceReservation } from "../components/ExperienceReservations";
+import { privateSessions } from "../experiences";
 import { Link } from "../router";
 import "../styles/observatory.css";
 import "../styles/possibility-sessions.css";
@@ -33,6 +35,7 @@ export function PossibilitySessions() {
               ways of recognizing and expressing who you already are in everyday life.
               No prescribed identity, outcome or destination.
             </p>
+            <ExperienceReservation reservation={privateSessions.reservation} />
             <a className="sessions-contact" href={emailUrl}>
               Inquire About a Session <span aria-hidden="true">↗</span>
             </a>

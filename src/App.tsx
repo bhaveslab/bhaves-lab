@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import { Home } from "./pages/Home";
+import { workshopExperiences } from "./experiences";
 import { RouterProvider, useRouter } from "./router";
 import { getSite, applySiteChrome } from "./site";
 
@@ -22,12 +23,18 @@ const PossibilitySessions = lazy(() =>
 const LilEgo = lazy(() =>
   import("./pages/LilEgo").then((module) => ({ default: module.LilEgo })),
 );
+const WorkshopExperience = lazy(() =>
+  import("./pages/WorkshopExperience").then((module) => ({ default: module.WorkshopExperience })),
+);
+
 function LabRoutes() {
   const { path } = useRouter();
   if (path === "/library/delivery" || path === "/library/delivery/") return <EbookDelivery />;
   if (path === "/library" || path === "/library/") return <Library />;
   if (path === "/sessions" || path === "/sessions/") return <PossibilitySessions />;
   if (path === "/lil-ego" || path === "/lil-ego/") return <LilEgo />;
+  const experience = workshopExperiences.find((item) => path === item.path || path === `${item.path}/`);
+  if (experience) return <WorkshopExperience experience={experience} />;
   return <Home />;
 }
 

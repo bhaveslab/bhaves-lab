@@ -2,6 +2,7 @@ import { fileURLToPath } from "url";
 import { dirname, resolve } from "path";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import { reservationUrl, reservationsComingSoon } from "./src/experiences";
 import { featuredRetreatEdition, retreatEditions } from "./retreat-editions";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -36,9 +37,10 @@ const retreatEditionMarkup: Plugin = {
         dates: edition.dates || "To be announced",
       };
 
-      const reservation = edition.reservationsOpen && edition.productHandle
-        ? `<a class="lab-button hero-link" href="https://shop.bhaveslab.com/products/${encodeURIComponent(edition.productHandle)}">Reserve Your Experience <span aria-hidden="true">→</span></a>`
-        : '<p class="reservation-status">Reservations Opening Soon</p>';
+      const url = reservationUrl(edition);
+      const reservation = url
+        ? `<a class="lab-button hero-link" href="${escapeHtml(url)}">Reserve Your Experience <span aria-hidden="true">→</span></a>`
+        : `<p class="reservation-status">${reservationsComingSoon}</p>`;
 
       const credits = edition.credits.map(({ title, source, license, licenseUrl }) =>
         `<a href="${escapeHtml(source)}">${escapeHtml(title)}</a> (<a href="${escapeHtml(licenseUrl)}">${escapeHtml(license)}</a>)`,

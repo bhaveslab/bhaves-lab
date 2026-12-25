@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import "../styles/observatory.css";
+import { ExperienceList } from "../components/ExperienceReservations";
 import { ObservationField } from "../components/ObservationField";
 import { Link } from "../router";
 import "../styles/experience-paths.css";
@@ -211,18 +212,7 @@ export function Home() {
             <em>What will you discover?</em>
           </p>
         </section>
-        <section className="sessions-invitation" aria-labelledby="session-invitation-heading">
-          <p className="lab-kicker">POSSIBILITY SESSIONS</p>
-          <h2 id="session-invitation-heading">Explore what’s <em>possible.</em></h2>
-          <p>
-            A private conversation with Bhavé to observe what is happening in
-            your life, recognize your natural rhythm, and explore the
-            possibilities that emerge. No prescribed outcome.
-          </p>
-          <Link to="/sessions" className="game-invitation-link">
-            Explore Possibility Sessions <span aria-hidden="true">↗</span>
-          </Link>
-        </section>
+        <ExperienceList />
         <section className="home-guide" aria-labelledby="home-guide-heading">
           <div className="home-guide-copy">
             <p className="lab-kicker">BEGIN HERE.</p>
