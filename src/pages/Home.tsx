@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "../styles/observatory.css";
 import { ObservationField } from "../components/ObservationField";
 import { Link } from "../router";
@@ -7,17 +7,23 @@ import "../styles/home-guide.css";
 
 export function Home() {
   const [menu, setMenu] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const [motion, setMotion] = useState(true);
   useEffect(() => {
     document.title = "BHAVÉ’S LAB — The Observatory";
   }, []);
   useEffect(() => {
+    if (!menu) return;
+
     function close(event: KeyboardEvent) {
-      if (event.key === "Escape") setMenu(false);
+      if (event.key === "Escape") {
+        setMenu(false);
+        menuButton.current?.focus();
+      }
     }
     window.addEventListener("keydown", close);
     return () => window.removeEventListener("keydown", close);
-  }, []);
+  }, [menu]);
   return (
     <div className={`observatory ${motion ? "" : "motion-paused"}`}>
       <a className="lab-skip" href="#main">
@@ -34,6 +40,8 @@ export function Home() {
         </a>
         <button
           className="menu-toggle"
+          type="button"
+          ref={menuButton}
           aria-label={menu ? "Close menu" : "Menu"}
           aria-expanded={menu}
           aria-controls="lab-navigation"
@@ -46,6 +54,8 @@ export function Home() {
           className={menu ? "is-open" : ""}
           aria-label="Main navigation"
         >
+          <a href="/first-observation" onClick={() => setMenu(false)}>Begin Here</a>
+          <a href="/the-living-retreat#destinations" onClick={() => setMenu(false)}>The Living Retreats</a>
           <a href="#observatory" onClick={() => setMenu(false)}>
             The Observatory
           </a>
@@ -56,11 +66,9 @@ export function Home() {
             I Am a Natural Resource
           </Link>
           <a href="/academy" onClick={() => setMenu(false)}>Academy</a>
-          <a href="/the-living-retreat#destinations">The Living Retreats</a>
-          <a href="/first-observation">Begin Here</a>
-          <a href="https://shop.bhaveslab.com/">Store</a>
+          <a href="https://shop.bhaveslab.com/" onClick={() => setMenu(false)}>Store</a>
           <Link to="/sessions" onClick={() => setMenu(false)}>
-            Sessions
+            Private Sessions
           </Link>
           <Link to="/lil-ego" onClick={() => setMenu(false)}>
             Lil Ego
