@@ -34,7 +34,25 @@ p { margin: 1rem 0 0; }
 .hero .eyebrow { width: fit-content; padding: .12rem .45rem; margin-inline-start: -.45rem; background: var(--lab-ground); }
 .tagline { font-size: clamp(1.2rem, 2.5vw, 1.6rem); }
 .byline { margin-top: .25rem; font-size: 1rem; }
-.hero-link { min-height: 44px; margin-top: var(--space-5); }
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.hero-link { min-height: 44px; }
+
+.reservation-status {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-inline-start: 2px solid var(--cyan);
+  background: var(--lab-ground);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
 .hero-link span { transition: transform .2s ease; }
 .hero-link:hover span { transform: translateY(.2rem); }
 .section { padding-block: clamp(var(--space-7), 9vw, var(--space-10)); }
