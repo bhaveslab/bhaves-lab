@@ -30,6 +30,7 @@ p { margin: 1rem 0 0; }
 .split, .edition { display: grid; gap: var(--space-5); align-items: center; }
 .copy p:first-child { margin-top: 0; }
 .principle, .host-role { font: 600 clamp(1.6rem, 3vw, 2.1rem)/1.2 var(--font-display); }
+.host-portrait { display: block; width: min(100%, 19rem); height: auto; margin-top: var(--space-5); }
 .experiences, .host, .closing { background: var(--lab-surface); }
 .experience-grid { display: grid; gap: var(--space-5); margin: 2.5rem 0 0; }
 .experience-grid > div { border-top: 2px solid var(--lab-rule); padding-top: 1.25rem; }
