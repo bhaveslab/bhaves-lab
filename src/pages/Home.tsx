@@ -55,7 +55,7 @@ export function Home() {
           aria-label="Main navigation"
         >
           <a href="/first-observation" onClick={() => setMenu(false)}>Begin Here</a>
-          <a href="/the-living-retreat#destinations" onClick={() => setMenu(false)}>The Living Retreats</a>
+          <a href="/the-living-retreat" onClick={() => setMenu(false)}>The Living Retreats</a>
           <a href="#observatory" onClick={() => setMenu(false)}>
             The Observatory
           </a>
