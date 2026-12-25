@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>The Living Retreat · Tulum — Edition One | Bhavé’s Lab</title>
-  <meta name="description" content="Explore Spanish, culture and consciousness through everyday life in Tulum. The Living Retreat is an international experience created and hosted by Bhavé." />
+  <title>The Living Retreat · {{retreat.title}} | Bhavé’s Lab</title>
+  <meta name="description" content="{{retreat.socialDescription}} The Living Retreat is an international experience created and hosted by Bhavé." />
   <link rel="canonical" href="https://www.bhaveslab.com/the-living-retreat" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="The Living Retreat · Tulum — Edition One" />
-  <meta property="og:description" content="Where metaphysics meets everyday life. Explore Spanish, culture and consciousness in Tulum with Bhavé." />
+  <meta property="og:title" content="The Living Retreat · {{retreat.title}}" />
+  <meta property="og:description" content="Where metaphysics meets everyday life. {{retreat.socialDescription}}" />
   <meta property="og:url" content="https://www.bhaveslab.com/the-living-retreat" />
-  <meta property="og:image" content="https://www.bhaveslab.com/retreat/tulum-social.jpg" />
+  <meta property="og:image" content="https://www.bhaveslab.com{{retreat.heroSocial}}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Sunlit palms and turquoise water on Tulum’s Caribbean coast." />
+  <meta property="og:image:alt" content="{{retreat.heroAlt}}" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/observatory/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/src/styles/tokens/fonts.css" />
@@ -28,21 +28,21 @@
     <a class="lab-brand" href="/"><span class="orbit-mark" aria-hidden="true">◌</span>BHAVÉ’S LAB</a>
     <nav aria-label="Retreat navigation">
       <a href="#philosophy">Philosophy</a>
-      <a href="#tulum">Tulum</a>
+      <a href="#destinations">Destinations</a>
       <a href="#host">Host</a>
     </nav>
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="title">
-      <img src="/retreat/tulum-1680.webp" srcset="/retreat/tulum-820.webp 820w, /retreat/tulum-1680.webp 1680w"
-        sizes="100vw" alt="" width="1680" height="1120" fetchpriority="high" />
+      <img src="{{retreat.heroDesktop}}" srcset="{{retreat.heroMobile}} 820w, {{retreat.heroDesktop}} {{retreat.heroWidth}}w"
+        sizes="100vw" alt="" width="{{retreat.heroWidth}}" height="{{retreat.heroHeight}}" fetchpriority="high" />
       <div class="wrap hero-content">
-        <p class="eyebrow">Tulum — Edition One</p>
+        <p class="eyebrow">{{retreat.title}}</p>
         <h1 id="title">The Living <em>Retreat</em></h1>
         <p class="tagline">Where metaphysics meets everyday life.</p>
         <p class="byline">An experience created by Bhavé.</p>
         <div class="hero-actions">
-          <!-- retreat-reservation:tulum-edition-one -->
+          <!-- retreat-reservation -->
           <a class="lab-button hero-link" href="#philosophy">Explore the retreat <span aria-hidden="true">↓</span></a>
         </div>
       </div>
@@ -60,20 +60,22 @@
       <div class="wrap section">
         <h2 id="experiences-title">Language, culture <em>and consciousness.</em></h2>
         <dl class="experience-grid">
-          <div><dt>Language</dt><dd>Use Spanish in everyday conversation. Find the words to ask a question, share a story, or get to know someone.</dd></div>
+          <div><dt>Language</dt><dd>Try the local language in everyday conversation. Find the words to ask a question, share a story, or get to know someone.</dd></div>
           <div><dt>Culture</dt><dd>Discover a place through its food, its traditions, and the people who make it home.</dd></div>
           <div><dt>Consciousness</dt><dd>Pay attention to what you notice in unfamiliar situations and how your perspective changes when you stay curious.</dd></div>
         </dl>
       </div>
     </section>
-    <section id="tulum" class="wrap section edition" aria-labelledby="tulum-title">
+    <section id="destinations" class="wrap section edition" aria-labelledby="destination-title">
       <figure>
-        <img src="/retreat/merida-market.webp" alt="Tortillas and fresh produce at a market stall in Mérida, Yucatán" width="1100" height="920" loading="lazy" decoding="async" />
-        <figcaption>Tortillas and produce at a market in Mérida, Yucatán.</figcaption>
+        <img src="{{retreat.photograph}}" alt="{{retreat.photographAlt}}" width="{{retreat.photographWidth}}" height="{{retreat.photographHeight}}" loading="lazy" decoding="async" />
+        <figcaption>{{retreat.photographCaption}}</figcaption>
       </figure>
       <div>
-        <h2 id="tulum-title">Tulum — <em>Edition One.</em></h2>
-        <p>On Mexico’s Caribbean coast, Tulum is the setting for The Living Retreat’s first edition. Listen to Spanish as it’s spoken day to day, take in the flavors and rhythms of the region, and see what catches your attention when you give yourself time to look.</p>
+        <p class="eyebrow">Destinations</p>
+        <h2 id="destination-title">{{retreat.location}} — <em>{{retreat.edition}}.</em></h2>
+        <!-- retreat-dates -->
+        <p>{{retreat.description}}</p>
       </div>
     </section>
     <section id="host" class="host" aria-labelledby="host-title">
@@ -104,10 +106,7 @@
   </main>
   <footer class="wrap site-footer">
     <a class="lab-brand" href="/">Bhavé’s Lab</a>
-    <p>Photography:
-      <a href="https://www.pexels.com/photo/tulum-beach-with-palm-trees-and-turquoise-waters-31688473/">Tulum coast by Amar Preciado</a> (<a href="https://www.pexels.com/license/">Pexels License</a>) ·
-      <a href="https://commons.wikimedia.org/wiki/File:M%C3%A9rida_market.jpg">Mérida market by Marysol*</a> (<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>, resized).
-    </p>
+    <!-- retreat-credits -->
   </footer>
 </body>
 </html>
