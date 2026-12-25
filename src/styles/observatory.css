@@ -2,7 +2,10 @@
   --ink: #ecf4f0;
   --muted: #b2c5c5;
   --cyan: #88e0e0;
-  background: #030d10;
+  --lab-ground: #030d10;
+  --lab-surface: #071619;
+  --lab-rule: #9bd3d329;
+  background: var(--lab-ground);
   color: var(--ink);
   font-family: Arial, sans-serif;
   overflow: clip;
