@@ -247,11 +247,56 @@
       const action=async (name,body={})=>{await api(name,{id,...body});await adminRecord(id);};$('reissue').onclick=async()=>{if(!confirm('Revoke existing links and issue a fresh invitation?'))return;const r=await api('admin-invite',{participantId:id,days:30});showInvite(r.link);};$('revoke').onclick=()=>{if(confirm('Revoke access?'))action('admin-revoke');};$('reviewed').onclick=()=>action('admin-reviewed');$('addnote').onclick=()=>action('admin-note',{kind:$('kind').value,content:$('note').value});$('delete').onclick=async()=>{if(confirm('Permanently delete this fictional participant and their answers?')){await api('admin-delete',{id});await adminList();}};$('export').onclick=async()=>{const r=await api('admin-export',undefined,'?id='+encodeURIComponent(id));const a=document.createElement('a');const url=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}));a.href=url;a.download=record.questionnaire_version+'-'+id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
     }catch{message('Unable to load this record.');}}
   function adminLogin(){p.innerHTML=`<div class="eyebrow">PRIVATE REVIEW</div><h1>Authorized reviewer access</h1><form id="login"><div class="field"><label for="admin-token">Reviewer credential</label><input id="admin-token" type="password" autocomplete="current-password" required maxlength="128"></div><button class="primary-btn" type="submit">Sign in</button></form>`;$('login').onsubmit=async e=>{e.preventDefault();const token=$('admin-token').value;$('admin-token').value='';try{await api('admin-login',{token});await adminList();}catch(error){message(error.reference ? 'Access unavailable. HTTP '+error.status+' · Reference '+error.reference : 'Access unavailable.');}};}
-  picker.onchange=()=>{setLocale(picker.value);if(!admin){if(state){if(!state.receipt)update();renderParticipant();}else locked();}};
+  const inviteRoute=/^\/(?:i|discovery\/invite)\/?$/.test(location.pathname);
+  const fragmentToken=inviteRoute ? new URLSearchParams(location.hash.slice(1)).get('token') : null;
+  const validToken=value=>/^(?:[A-Za-z0-9_-]{22}|[A-Za-z0-9_-]{43})$/.test(value || '');
+  let invitationCode=validToken(fragmentToken)?fragmentToken:'', opening=false, openingFailed=false, languageChosen=false;
+  const entryCopy={
+    en:['Open invitation','Private invitation code','If the link arrived without its code, paste the part after #token= here.'],
+    es:['Abrir invitación','Código de invitación privada','Si el enlace llegó sin el código, pega aquí lo que sigue a #token=.'],
+    fr:['Ouvrir l’invitation','Code d’invitation privée','Si le lien est arrivé sans son code, collez ici la partie après #token=.'],
+    ar:['فتح الدعوة','رمز الدعوة الخاصة','إذا وصل الرابط دون الرمز، ألصق هنا الجزء الذي يلي ‎#token=‎.'],
+    zh:['打开邀请','私人邀请码','如果链接缺少邀请码，请在这里粘贴 #token= 后面的部分。']
+  };
+  function renderInvitation(){
+    if(opening)return;
+    hideRail();
+    const [open,label,help]=entryCopy[locale];
+    p.innerHTML=`<div class="eyebrow">${esc(U('labelInvite'))}</div><h1>${esc(L(0))}</h1><p class="lead">${esc(L(1))}</p><form id="open-invitation"><div class="field" id="invitation-code-field"><label for="invitation-code">${esc(label)}</label><input id="invitation-code" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="invitation-code-help" maxlength="43"><p id="invitation-code-help">${esc(help)}</p></div><button class="primary-btn" type="submit">${esc(open)}</button></form>`;
+    const field=$('invitation-code');
+    field.value=invitationCode;
+    $('invitation-code-field').hidden=!!invitationCode&&!openingFailed;
+    field.oninput=()=>{invitationCode=field.value.trim();};
+    $('open-invitation').onsubmit=async e=>{
+      e.preventDefault();
+      if(opening)return;
+      if(!validToken(invitationCode)){message(L(12));return;}
+      opening=true;
+      const submit=e.currentTarget.querySelector('button');submit.disabled=true;field.disabled=true;
+      message('');
+      try {
+        await api('redeem',{token:invitationCode});
+        const opened=await api('session');
+        if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+        invitationCode='';
+        state=opened;
+        setLocale(languageChosen?locale:state.locale);
+        renderParticipant();
+      } catch(error) {
+        openingFailed=true;
+        message(error.reference?L(12)+' · '+error.reference:L(12));
+      } finally {
+        opening=false;
+        if(openingFailed&&!state)renderInvitation();
+      }
+    };
+  }
+  picker.onchange=()=>{languageChosen=true;setLocale(picker.value);if(!admin){if(state){if(!state.receipt)update();renderParticipant();}else if(inviteRoute)renderInvitation();else locked();}};
   window.addEventListener('beforeunload',e=>{if(dirty||busy){e.preventDefault();e.returnValue='';}});
   window.addEventListener('pageshow',e=>{if(e.persisted){state=null;location.reload();}});
   (async()=>{if(admin){picker.hidden=true;await adminList();return;}
-    const token=new URLSearchParams(location.hash.slice(1)).get('token');if(location.hash)history.replaceState(null,'',location.pathname+location.search);
-    try{if(token)await api('redeem',{token});state=await api('session');setLocale(state.locale);renderParticipant();}catch{locked();}
+    if(invitationCode){renderInvitation();return;}
+    try{state=await api('session');setLocale(languageChosen?locale:state.locale);renderParticipant();}
+    catch{if(inviteRoute)renderInvitation();else locked();}
   })();
 })();

@@ -54,6 +54,8 @@ for (const target of ['preview','production']) test('Discovery '+target+' lifecy
     const token=shortUrl.hash.slice(7);assert.equal(token.length,22);
     assert.equal(Buffer.from(token,'base64url').length,16);
     const participant=await call('redeem',{body:{token}});await call('redeem',{body:{token},expected:403});
+    const reopened=await call('redeem',{body:{token},cookie:participant.cookie});assert.equal(reopened.cookie,undefined);
+    await call('redeem',{body:{token},cookie:legacySession.cookie,expected:403});
     await call('admin-share',{cookie:admin.cookie,body:{id:a.payload.id},expected:410});
 
     await call('admin-list',{cookie:participant.cookie,expected:401});
