@@ -1,9 +1,9 @@
 export const course = 'unlimited-possibilities';
-export const steps = ['Observe', 'Separate', 'Practice'];
+export const steps = ['Lesson 1 — State', 'State practice', 'Assignment review'];
 export const lesson = [
-  'Pick one ordinary moment from today. Write what you could see, hear, or feel directly.',
-  'Write what you assumed it meant on a separate line. Notice what that assumption made you want to do.',
-  'Make two short entries each day for seven days, one earlier and one later. At the end, choose one pattern you actually saw and one thing you still don’t know.'
+  'How are you operating right now? Observe your state without trying to change it.',
+  'Notice whether more than one state is present. Identify a dominant state if you can.',
+  'Complete three State Observation Record entries. Record how you are, not an explanation of what happened around you.'
 ];
 export async function startCheckout(pool, stripe, user, origin) {
   const checkout = await stripe.checkout.sessions.create({

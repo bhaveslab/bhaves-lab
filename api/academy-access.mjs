@@ -1,6 +1,7 @@
 import pg from 'pg';
 import Stripe from 'stripe';
 import { startCheckout, entitled, readProgress, advance, steps, lesson } from './_lib/academy/course.mjs';
+import { readJournal, saveJournal, journalComplete } from './_lib/academy/assignment.mjs';
 import { cookieName, identity, readSession, redeem } from './_lib/academy/access.mjs';
 let pool;
 export default async function handler(req, res) {
@@ -29,9 +30,16 @@ export default async function handler(req, res) {
         if (await entitled(pool,stripe,user)) return res.status(409).end();
         return res.json({url:await startCheckout(pool,stripe,user,origin)});
       }
-      if (!['lesson','progress','media'].includes(action)) return res.status(404).end();
+      if (!['lesson','progress','media','assignment'].includes(action)) return res.status(404).end();
       if (!(await entitled(pool,stripe,user))) return res.status(403).end();
+      if (action === 'assignment') {
+        if (req.method === 'GET') return res.json(await readJournal(pool,user));
+        if (req.method !== 'POST') return res.status(405).end();
+        const result=await saveJournal(pool,user,req.body);
+        return result.status===200?res.json(result.journal):res.status(result.status).end();
+      }
       if (action === 'progress' && req.method === 'POST') {
+        if (req.body?.step===2 && !journalComplete(await readJournal(pool,user))) return res.status(409).end();
         if (!(await advance(pool,user,req.body?.step))) return res.status(400).end();
       } else if (req.method !== 'GET') return res.status(405).end();
       const progress = await readProgress(pool,user);

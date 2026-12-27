@@ -43,3 +43,18 @@ CREATE OR REPLACE VIEW academy.operational_summary AS SELECT
  (SELECT max(checked_at) FROM academy.purchase) AS last_payment_check,
  (SELECT count(*) FROM academy.progress WHERE completed) AS completed,
  (SELECT max(updated_at) FROM academy.progress) AS last_progress;
+
+-- Additive private preview migration. Apply only after isolated review.
+BEGIN;
+CREATE TABLE IF NOT EXISTS academy.state_assignment (
+ account_id uuid NOT NULL REFERENCES academy.account,
+ course text NOT NULL CHECK (course='unlimited-possibilities'),
+ entries jsonb NOT NULL CHECK (jsonb_typeof(entries)='array' AND jsonb_array_length(entries)=3),
+ revision integer NOT NULL CHECK (revision > 0),
+ updated_at timestamptz NOT NULL DEFAULT now(),
+ PRIMARY KEY(account_id,course)
+);
+REVOKE ALL ON academy.state_assignment FROM PUBLIC;
+COMMIT;
+-- Grant only SELECT/INSERT/UPDATE on this table to the existing preview runtime
+-- role, after confirming its identity. Do not grant access to report-only roles.

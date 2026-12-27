@@ -10,9 +10,23 @@
 .door::-webkit-details-marker{display:none}.door:after{content:'+';font:normal 1.3rem Georgia;color:white;border:1px solid #accac6;border-radius:50%;width:1.6rem;height:1.6rem;display:grid;place-items:center;background:#041010ac}.door:focus-visible{outline:3px solid #aff6e2;outline-offset:-4px}details[open]>.door:after{content:'−'}
 .door0{background-image:linear-gradient(0deg,#00121299,transparent 70%),url(/academy/room-0.webp)}.door1{background-image:linear-gradient(0deg,#00121299,transparent 70%),url(/academy/room-1.webp)}.door2{background-image:linear-gradient(0deg,#00121299,transparent 70%),url(/academy/room-2.webp)}
 #courses-view .shelf{padding:1.3rem clamp(16px,3vw,34px)}#courses-view .shelf a{padding:.45rem 0}#courses-view hr{border:0;border-top:1px solid #29403e}
+</style><style>
+#media{display:block;width:100%;max-height:70vh;background:#000;border-radius:8px;margin-bottom:1rem}#assignment{margin:1.5rem 0;padding:clamp(15px,4vw,32px);border:1px solid var(--edge);border-radius:8px;background:var(--panel)}#assignment fieldset{border:1px solid var(--edge);border-radius:6px;margin:1rem 0;padding:1rem;min-width:0}#assignment legend{color:var(--mint);padding:0 .4rem}#assignment label{display:block;margin:.75rem 0 .25rem;font-weight:600}#assignment input,#assignment textarea{display:block;width:100%;border:1px solid #54797b;border-radius:5px;padding:.65rem;background:#081315;color:var(--ink);font:inherit;min-width:0}#assignment textarea{min-height:4rem;resize:vertical}#assignment input:focus,#assignment textarea:focus{outline:2px solid var(--mint);outline-offset:2px}#saveStatus{min-height:1.6em;color:var(--mint)}#assignment button:disabled,#next:disabled{opacity:.55;cursor:not-allowed}@media print{body{background:white;color:black;color-scheme:light}header,#status,#login,#report,#logout,#media,#mediaPending,#instruction,#buy,#next,#assignment .actions,#saveStatus{display:none!important}main{max-width:none!important;margin:0!important;padding:0!important}#student,#assignment{padding:0;margin:0;border:0;background:white;color:black}#assignment fieldset{break-inside:avoid;border:1px solid #555}#assignment input,#assignment textarea{background:white;color:black;border:1px solid #555}#assignment legend{color:black}#assignment #journal{display:none!important}#printRecord{display:block!important}#printRecord p{white-space:pre-wrap;overflow-wrap:anywhere}#printRecord article{break-inside:avoid;border-top:1px solid #999;padding:.5rem 0}}
 </style></head><body>
 <header><div class="inner nav"><a class="brand" href="/academy#academy">Bhavé SI <small>ACADEMY</small></a><nav class="navlist" aria-label="Primary"><a href="/academy#academy">Entrance</a></nav></div></header>
 <main class="inner room"><p class="over">Bhavé SI Academy · Private preview</p><h1>Student desk</h1><p role="status" id="status"></p>
 <form id="login" hidden><label>Private preview invitation <input type="password" autocomplete="off" required></label> <button class="primary">Sign in</button></form>
-<section id="student" hidden><h2>Unlimited Possibilities</h2><p id="instruction"></p><video controls hidden id="media"></video><button class="primary" id="buy" hidden>Test enrollment · $50 USD</button><button class="primary" id="next" hidden>Complete exercise</button></section>
+<section id="student" hidden><h2>Unlimited Possibilities</h2><p id="instruction"></p>
+<video controls playsinline preload="metadata" hidden id="media" aria-label="Lesson 1 classroom video"></video>
+<p id="mediaPending" hidden>Lesson video is not yet available in this preview.</p>
+<button class="primary" id="buy" hidden>Test enrollment · $50 USD</button>
+<div id="assignment" hidden>
+  <h3>State Observation Record</h3>
+  <p>Record how you are operating at three ordinary moments. Notice what is present; do not explain, judge or change it. You can pause the lesson and return here whenever you are ready. Your entries are saved to your account and are not shown in the operator report.</p>
+  <form id="journal" autocomplete="off"><div id="entries"></div>
+    <p id="saveStatus" role="status" aria-live="polite"></p>
+    <div class="actions"><button class="primary" type="submit">Save observations</button><button type="button" class="secondary" id="exportJournal">Download my record</button><button type="button" class="secondary" id="printJournal">Print / save PDF</button><button type="button" class="secondary" id="reloadJournal" hidden>Reload saved record</button></div>
+  </form><div id="printRecord" hidden></div>
+</div>
+<button class="primary" id="next" hidden>Continue</button></section>
 <section id="report" hidden><h2>Academy operations</h2><dl></dl></section><button id="logout" hidden>Sign out</button></main><script type="module" src="/academy/student.js"></script></body></html>
