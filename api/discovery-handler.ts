@@ -142,7 +142,19 @@ export async function handle(req:VercelRequest,res:VercelResponse,connect?:()=>P
     if(action==='redeem'){
       exact(body,['token']);const token=clean(body.token,43);assert(/^(?:[A-Za-z0-9_-]{22}|[A-Za-z0-9_-]{43})$/.test(token),403);
       const r=await c.query(`UPDATE discovery.invite SET redeemed_at=now() WHERE token_hash=$1 AND revoked_at IS NULL AND redeemed_at IS NULL AND expires_at>now() RETURNING id,participant_id`,[hash(token)]);
-      assert(r.rowCount===1,403);await newSession(c,res,'participant',r.rows[0].id);await audit(c,'participant','redeem',r.rows[0].participant_id);output={ok:true};
+      if(r.rowCount===1){
+        await newSession(c,res,'participant',r.rows[0].id);await audit(c,'participant','redeem',r.rows[0].participant_id);
+      }else{
+        // Opening the original link again must not mint a session. Allow only
+        // the existing, unexpired browser session for this exact invitation.
+        const browserToken=readCookie(req,participantCookie);
+        assert(/^[A-Za-z0-9_-]{43}$/.test(browserToken),403);
+        const resumed=await c.query(`SELECT 1 FROM discovery.session s JOIN discovery.invite i ON i.id=s.invite_id
+          WHERE s.role='participant' AND s.token_hash=$1 AND i.token_hash=$2 AND s.expires_at>now()
+          AND i.redeemed_at IS NOT NULL AND i.revoked_at IS NULL AND i.expires_at>now()`,[hash(browserToken),hash(token)]);
+        assert(resumed.rowCount===1,403);
+      }
+      output={ok:true};
     }else if(action==='admin-login'){
       stage='reviewer_credential_format';
       exact(body,['token']);
