@@ -14,6 +14,8 @@ type Experience = {
 
 export const reservationsComingSoon = "Reservations Opening Soon";
 
+export const requestAvailability = "Request Availability";
+
 export function reservationUrl({ productHandle, reservationsOpen }: Reservation) {
   return reservationsOpen && productHandle
     ? `https://shop.bhaveslab.com/products/${encodeURIComponent(productHandle)}`
