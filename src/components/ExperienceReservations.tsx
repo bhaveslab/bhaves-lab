@@ -1,4 +1,4 @@
-import { experiences, reservationUrl, reservationsComingSoon, type Reservation } from "../experiences";
+import { experiences, requestAvailability, reservationUrl, reservationsComingSoon, type Reservation } from "../experiences";
 import "../styles/possibility-sessions.css";
 import "../styles/experience-reservations.css";
 
@@ -20,7 +20,7 @@ export function ExperienceList() {
   return (
     <section id="experiences" className="sessions-invitation experience-list" aria-labelledby="experiences-heading">
       <h2 id="experiences-heading">Experiences with <em>Bhavé.</em></h2>
-      {allClosed && <p className="experience-status">{reservationsComingSoon}</p>}
+      {allClosed && <p className="experience-status">{requestAvailability}</p>}
       <ul>
         {entries.map(({ title, path, shopifyUrl }) => (
           <li key={path}>
